@@ -645,6 +645,7 @@
   .edu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   @media (max-width:960px){.edu-grid{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.edu-grid{grid-template-columns:1fr}}
+  .exp-card + .exp-card{margin-top:18px}
   .exp-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;
     grid-template-columns:auto 1fr;gap:20px;align-items:start}
   .exp-card .ic{width:54px;height:54px;border-radius:16px;background:var(--violet-soft);display:grid;place-items:center}
@@ -712,6 +713,131 @@
     .timeline li:hover,.fact-list li:hover,.profile-item:hover{transform:none}
   }
 
+
+  /* ================= SCROLL ANIMATION =================
+     Scroll karne par har section/card wazeh tor par andar aata hai —
+     neeche se, side se ya scale ho kar, halki si blur ke saath.
+     Upar/neeche dobara scroll karo to animation phir chalti hai. */
+  .hero{padding-bottom:88px}
+  .scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;
+    font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    transition:color .25s ease}
+  .scroll-cue:hover{color:var(--violet)}
+  .scroll-cue .mouse{width:26px;height:42px;border:2px solid currentColor;border-radius:14px;position:relative}
+  .scroll-cue .mouse::after{content:"";position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;
+    border-radius:3px;background:var(--violet);animation:cueDot 1.8s ease-in-out infinite}
+  @keyframes cueDot{0%{transform:translateY(0);opacity:1}55%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+  @media (max-width:880px){ .hero{padding-bottom:82px} }
+
+  .reveal{opacity:0;transform:translateY(64px) scale(.965);filter:blur(6px);
+    transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0s),filter .9s ease var(--d,0s)}
+  .reveal.rv-left{transform:translateX(-68px) scale(.98)}
+  .reveal.rv-right{transform:translateX(68px) scale(.98)}
+  .reveal.rv-scale{transform:translateY(52px) scale(.9)}
+  .reveal.in{opacity:1;transform:none;filter:blur(0)}
+  .skill-card.reveal,.svc.reveal,.proj.reveal,.fact-list li.reveal,.profile-item.reveal,
+  .timeline li.reveal,.contact-row.reveal,.exp-card.reveal,.msg-form.reveal{
+    transition:opacity .9s cubic-bezier(.22,1,.36,1) var(--d,0s),transform .9s cubic-bezier(.22,1,.36,1) var(--d,0s),
+      filter .9s ease var(--d,0s),box-shadow .3s ease,border-color .3s ease,background .2s ease}
+  @media (max-width:640px){
+    .reveal{transform:translateY(48px) scale(.97)}
+    .reveal.rv-left,.reveal.rv-right{transform:translateY(48px) scale(.97)}
+    .reveal.rv-scale{transform:translateY(44px) scale(.93)}
+    .reveal.in{transform:none}
+  }
+  /* Section heading ke neeche rang wali line scroll par banti hai */
+  .sec-head::after{content:"";display:block;width:76px;height:5px;border-radius:99px;margin-top:18px;
+    background:linear-gradient(90deg,var(--violet),#db2777,#f59e0b);
+    transform:scaleX(0);transform-origin:0 50%;transition:transform .85s cubic-bezier(.22,1,.36,1) .3s}
+  .sec-head.seen::after{transform:scaleX(1)}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1 !important;transform:none !important;filter:none !important}
+    .sec-head::after{transform:scaleX(1)}
+    .scroll-cue .mouse::after{animation:none}
+  }
+
+  /* ================= BIGGER PROJECTS + LONGER DEMOS ================= */
+  .preview{height:215px}
+  .pv-clinic{background:linear-gradient(135deg,#075985,#0284c7 55%,#0d9488)}
+  .pv-property{background:linear-gradient(135deg,#713f12,#b45309 55%,#92400e)}
+  .pv-academy{background:linear-gradient(135deg,#831843,#be185d 55%,#7c3aed)}
+  .proj-body p{flex:none}
+  .proj-feats{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:7px;flex:1}
+  .proj-feats li{display:flex;gap:9px;align-items:flex-start;font-size:.92rem;font-weight:600;color:var(--muted)}
+  .proj-feats li::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;background:var(--violet-soft);
+    color:var(--violet-d);display:grid;place-items:center;font-size:.75rem;font-weight:800;margin-top:1px}
+  .proj-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .proj-meta span{font-size:.79rem;font-weight:800;color:var(--violet-d);background:var(--violet-soft);
+    border-radius:999px;padding:5px 11px}
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat-card{border:1px solid #eceaf4;border-radius:19px;padding:24px 20px;background:#fff;text-align:left;
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;width:100%}
+  .cat-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(20,20,60,.13);border-color:#c4b5fd}
+  .cat-card .ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;font-family:"Sora",sans-serif;
+    font-weight:800;color:#fff;font-size:1.2rem;margin-bottom:14px}
+  .cat-card h4{font-family:"Sora",sans-serif;margin:0 0 5px;font-size:1.05rem;color:#14142b}
+  .cat-card p{color:#6b6b85;margin:0;font-size:.9rem}
+  .cat-card .go{display:inline-block;margin-top:12px;font-weight:800;font-size:.88rem;color:#7c3aed}
+  @media (max-width:900px){.cat-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:500px){.cat-grid{grid-template-columns:1fr}}
+  .deal-banner{margin-top:40px;border-radius:24px;padding:clamp(26px,4.5vw,42px);color:#fff;position:relative;overflow:hidden}
+  .deal-banner h3{font-size:clamp(1.5rem,3.6vw,2.1rem);font-weight:800;letter-spacing:-.02em;max-width:18em}
+  .deal-banner p{opacity:.94;max-width:34em;margin:10px 0 20px}
+  .deal-r{background:linear-gradient(120deg,#450a0a,#991b1b 55%,#d97706)}
+  .deal-s{background:linear-gradient(120deg,#042f2e,#0f766e 55%,#0284c7)}
+  .deal-t{background:linear-gradient(120deg,#1e1b4b,#5b21b6 55%,#db2777)}
+  .story-split{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+  .story-art{border-radius:22px;min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;
+    padding:26px;color:#fff}
+  .story-art b{font-family:"Sora",sans-serif;font-size:1.7rem;line-height:1.15}
+  .story-art span{opacity:.92;font-weight:600}
+  .story-copy{border:1px solid #eceaf4;border-radius:22px;padding:28px;background:#fff}
+  .story-copy h3{font-size:1.4rem;margin-bottom:10px}
+  .story-copy p{color:#55556e;margin:0 0 13px}
+  @media (max-width:820px){.story-split{grid-template-columns:1fr}}
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .review{border:1px solid #eceaf4;border-radius:19px;padding:23px;background:#fff}
+  .review .stars{color:#d97706;font-weight:800;letter-spacing:.12em}
+  .review p{color:#44445e;margin:10px 0 16px}
+  .review .who{display:flex;align-items:center;gap:11px}
+  .review .who i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;
+    font-style:normal;font-family:"Sora",sans-serif;font-weight:800;flex:none}
+  .review .who b{display:block;line-height:1.25}
+  .review .who span{color:#8a8aa5;font-size:.85rem;font-weight:700}
+  @media (max-width:860px){.review-grid{grid-template-columns:1fr}}
+  .faq-list{display:grid;gap:11px}
+  .faq-list details{border:1px solid #eceaf4;border-radius:16px;background:#fff;padding:4px 20px}
+  .faq-list summary{font-weight:800;cursor:pointer;padding:15px 0;list-style:none;display:flex;gap:12px;align-items:center}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+";margin-left:auto;font-size:1.3rem;color:#7c3aed;font-weight:800}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{color:#55556e;margin:0 0 17px}
+  .hero-panel{border-radius:26px;padding:clamp(30px,5vw,48px);color:#fff;margin-top:22px;position:relative;overflow:hidden}
+  .hero-panel h2{font-size:clamp(2rem,5.4vw,3.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.08;max-width:15em}
+  .hero-panel p{opacity:.94;font-size:1.05rem;margin:14px 0 24px;max-width:32em}
+  .hero-c{background:linear-gradient(125deg,#082f49,#0369a1 55%,#0d9488)}
+  .hero-p{background:linear-gradient(125deg,#451a03,#92400e 55%,#b45309)}
+  .hero-a{background:linear-gradient(125deg,#500724,#9d174d 55%,#6d28d9)}
+  .cta-w{background:#fff;color:#14142b}
+  .cta-w:hover{background:#f1f1f7}
+  .slot-grid{display:flex;gap:9px;flex-wrap:wrap}
+  .slot{border:1.5px solid #e2e2ee;background:#fff;border-radius:11px;padding:10px 15px;font-weight:800;min-height:44px;color:#3c3c55}
+  .slot.on{background:#0369a1;border-color:#0369a1;color:#fff}
+  .fav-btn{background:#fff1f2;color:#e11d48;border:1px solid #fecdd3;border-radius:10px;padding:9px 13px;font-weight:800}
+  .fav-btn.on{background:#e11d48;color:#fff}
+  .spec-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+  .spec-row span{background:#f7f7fc;border:1px solid #eceaf4;border-radius:8px;padding:4px 9px;font-size:.8rem;font-weight:800;color:#55556e}
+  .lesson-btn{background:#7c3aed;color:#fff;border:none;border-radius:11px;padding:11px 18px;font-weight:800}
+  .lesson-btn:disabled{opacity:.5}
+
+  .cat-grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .feat-grid.cols4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.cat-grid.cols3{grid-template-columns:1fr}.feat-grid.cols4{grid-template-columns:1fr 1fr}}
+  @media (max-width:540px){.feat-grid.cols4{grid-template-columns:1fr}}
+  .prod-grid.cols3{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:900px){.prod-grid.cols3{grid-template-columns:1fr 1fr}}
+  @media (max-width:500px){.prod-grid.cols3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -745,11 +871,11 @@
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">View My Projects</a>
-          <a class="btn btn-ghost" href="https://wa.me/923426878920" target="_blank" rel="noopener">WhatsApp Me</a>
+          <a class="btn btn-ghost" href="https://wa.me/923438136517" target="_blank" rel="noopener">WhatsApp Me</a>
         </div>
         <div class="hero-meta">
           <div><b>Full-Stack</b><span>React + Node.js + Express</span></div>
-          <div><b>3 Full-Stack Demos</b><span>Login, orders, admin &amp; API — try them live</span></div>
+          <div><b>6 Full-Stack Demos</b><span>Login, orders, booking, admin &amp; API — try them live</span></div>
           <div><b>BSCS</b><span>Computer Science, in progress</span></div>
         </div>
       </div>
@@ -760,6 +886,7 @@
         <span class="chip c3"><i></i>Express</span>
       </div>
     </div>
+    <a class="scroll-cue" href="#skills" aria-label="Scroll down to see my skills"><span class="mouse" aria-hidden="true"></span>Scroll</a>
   </div>
 
   <div class="marquee" aria-hidden="true">
@@ -804,7 +931,7 @@
           <p>Certified training plus practical office and AI-tool skills from real work experience.</p>
           <div class="tags">
             <span class="tag">Web Development Certificate</span><span class="tag">MS Office</span>
-            <span class="tag">AI Tools</span><span class="tag">Fast Typing</span>
+            <span class="tag">AI Tools</span><span class="tag">Fast Typing</span><span class="tag">On-Page SEO</span><span class="tag">Off-Page SEO</span>
           </div>
         </div>
       </div>
@@ -816,7 +943,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Featured <span>Projects</span></h2>
-        <p>Three complete full-stack websites — front-end, backend, login, orders and admin dashboards. Press <b>Live Demo</b>, use them like a real customer, then open the <b>API Console</b> inside to watch the Node.js + Express backend work live.</p>
+        <p>Six complete, multi-page full-stack websites — not small samples. The restaurant, store, clinic, property and academy sites each have a home page, catalogue, login, checkout or booking flow, customer area and owner admin dashboard — and TaskFlow is a full task-board app with projects, priorities and an activity log. Press <b>Live Demo</b>, scroll through the whole site and use it like a real customer, then open the <b>API Console</b> inside to watch the Node.js + Express backend work live.</p>
       </div>
       <div class="proj-grid">
 
@@ -832,6 +959,8 @@
           <div class="proj-body">
             <h3>Zaiqa — Restaurant Website</h3>
             <p>A complete restaurant system: menu with search, cart, checkout, login, live order tracking, contact messages and an owner admin dashboard — all powered by a demo Express API.</p>
+            <ul class="proj-feats"><li>18-dish menu with search &amp; category filters</li><li>Cart, checkout &amp; cash on delivery</li><li>Live order tracking, step by step</li><li>Owner dashboard: orders, revenue, menu &amp; inbox</li></ul>
+            <div class="proj-meta"><span>6 pages</span><span>18 dishes</span><span>Login + Admin</span></div>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Admin Dashboard</span></div>
             <div class="proj-actions"><button class="btn btn-primary" data-demo="restaurant">▶ Live Demo</button></div>
           </div>
@@ -849,6 +978,8 @@
           <div class="proj-body">
             <h3>BazaarStore — E-Commerce Shop</h3>
             <p>A complete online store: search &amp; filters, product pages, cart, checkout, order tracking, stock that updates when you buy, and an admin panel to manage everything.</p>
+            <ul class="proj-feats"><li>16 products with search, filters &amp; sorting</li><li>Product detail pages, cart &amp; checkout</li><li>Stock that drops when customers buy</li><li>Admin panel: sales, inventory &amp; add products</li></ul>
+            <div class="proj-meta"><span>5 pages</span><span>16 products</span><span>Login + Admin</span></div>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Inventory</span></div>
             <div class="proj-actions"><button class="btn btn-primary" data-demo="store">▶ Live Demo</button></div>
           </div>
@@ -866,8 +997,67 @@
           <div class="proj-body">
             <h3>TaskFlow — Task Manager App</h3>
             <p>A productivity web app with login, a drag-free board (To Do → In Progress → Done), priorities, projects, progress stats and an activity log — every change saved via the API.</p>
+            <ul class="proj-feats"><li>To Do → In Progress → Done board</li><li>Projects, priorities &amp; task search</li><li>Progress stats that update live</li><li>Full activity log from the backend</li></ul>
+            <div class="proj-meta"><span>Board + Activity</span><span>12 tasks</span><span>Full CRUD</span></div>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">CRUD App</span></div>
             <div class="proj-actions"><button class="btn btn-primary" data-demo="tasks">▶ Live Demo</button></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">sehat-clinic</span></div>
+            <div class="preview pv-clinic">
+              <h4>Sehat Clinic</h4>
+              <p>Book a doctor, pick your time — no waiting in line.</p>
+              <div class="mini-row"><span class="mini">8 Doctors</span><span class="mini">Online Booking</span><span class="mini">Same-Day Slots</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>Sehat Clinic — Appointment System</h3>
+            <p>A complete clinic website: departments, doctor profiles with search, online appointment booking with time slots, a patient area to track or cancel visits, and a reception admin dashboard.</p>
+            <ul class="proj-feats"><li>8 doctors across 4 departments</li><li>Book by date &amp; time slot, with login</li><li>My Appointments: track or cancel</li><li>Admin: confirm visits &amp; manage availability</li></ul>
+            <div class="proj-meta"><span>6 pages</span><span>8 doctors</span><span>Login + Admin</span></div>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Booking System</span></div>
+            <div class="proj-actions"><button class="btn btn-primary" data-demo="clinic">▶ Live Demo</button></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">ghar-bazaar-properties</span></div>
+            <div class="preview pv-property">
+              <h4>GharBazaar</h4>
+              <p>Houses, plots &amp; flats in Muzaffargarh and Multan.</p>
+              <div class="mini-row"><span class="mini">Houses</span><span class="mini">Plots</span><span class="mini">Flats</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>GharBazaar — Property Website</h3>
+            <p>A real-estate platform with searchable listings, price sorting, favourites, enquiry forms that land in the agent inbox, and an admin panel to add new properties and manage availability.</p>
+            <ul class="proj-feats"><li>9 listings: houses, plots, flats, shops</li><li>Search, category filters &amp; price sorting</li><li>Save favourites &amp; send enquiries</li><li>Admin: add listings &amp; read enquiries</li></ul>
+            <div class="proj-meta"><span>6 pages</span><span>9 listings</span><span>Favourites + Admin</span></div>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Listings</span></div>
+            <div class="proj-actions"><button class="btn btn-primary" data-demo="property">▶ Live Demo</button></div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">ilm-academy</span></div>
+            <div class="preview pv-academy">
+              <h4>Ilm Academy</h4>
+              <p>Learn web development, design &amp; office skills online.</p>
+              <div class="mini-row"><span class="mini">React Course</span><span class="mini">Certificates</span><span class="mini">Live Classes</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <h3>Ilm Academy — Online Courses</h3>
+            <p>A complete learning platform: course catalogue with search and categories, enrolment with login, a My Learning area where lesson progress is tracked, and an admin dashboard for the academy.</p>
+            <ul class="proj-feats"><li>9 courses with levels, lessons &amp; ratings</li><li>Enrol online and track lesson progress</li><li>Instructors, reviews &amp; FAQs</li><li>Admin: enrolments, new courses &amp; inbox</li></ul>
+            <div class="proj-meta"><span>6 pages</span><span>9 courses</span><span>Login + Admin</span></div>
+            <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">E-Learning</span></div>
+            <div class="proj-actions"><button class="btn btn-primary" data-demo="academy">▶ Live Demo</button></div>
           </div>
         </article>
 
@@ -891,8 +1081,10 @@
           </p>
           <p>
             Alongside development, I'm studying for my <b>BSCS (Bachelor of Computer Science)</b>
-            and have hands-on work experience as a <b>Marketing Assistant at Arwa Technologies</b>,
-            where I handled cash and front-desk reception — so I understand both the technical
+            and have hands-on work experience at <b>Arwa Technologies</b> — as a
+            <b>Marketing Assistant</b> handling cash and front-desk reception, and as a
+            <b>Web Developer</b> building websites and doing <b>on-page and off-page SEO</b>
+            to improve their Google ranking. So I understand both the technical
             side and how a real business runs day to day.
           </p>
           <ul class="fact-list">
@@ -916,8 +1108,8 @@
             </li>
             <li>
               <span class="when">Experience</span>
-              <h3>Marketing Assistant — Arwa Technologies</h3>
-              <p>Cash handling and receptionist / front-desk work, dealing with customers every day.</p>
+              <h3>Marketing Assistant &amp; Web Developer — Arwa Technologies</h3>
+              <p>Cash handling and front-desk reception, plus website development and on-page / off-page SEO work.</p>
             </li>
             <li>
               <span class="when">Education</span>
@@ -948,7 +1140,7 @@
         <div class="profile-item"><small>Location</small><b>Muzaffargarh, Punjab, Pakistan</b></div>
         <div class="profile-item"><small>Domicile</small><b>Dera Ghazi Khan, Punjab</b></div>
         <div class="profile-item"><small>Email</small><b><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a></b></div>
-        <div class="profile-item"><small>Phone / WhatsApp</small><b><a href="tel:+923426878920">+92 342 6878920</a></b></div>
+        <div class="profile-item"><small>Phone / WhatsApp</small><b><a href="tel:+923438136517">+92 343 8136517</a></b></div>
         <div class="profile-item"><small>Availability</small><b>Jobs &amp; freelance — Muzaffargarh, Multan &amp; remote</b></div>
         <div class="profile-item"><small>Education</small><b>BSCS in progress · ICS · Matric Science</b></div>
         <div class="profile-item"><small>Certificate</small><b>Web Development — completed</b></div>
@@ -989,6 +1181,18 @@
           </div>
         </div>
       </div>
+      <div class="exp-card">
+        <div class="ic"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div>
+          <h3>Web Developer &amp; SEO</h3>
+          <span class="org">Arwa Technologies</span>
+          <p>Also worked as a web developer at Arwa Technologies — building and maintaining websites, and handling their search engine optimisation. On-page SEO: page titles, headings, content structure, internal linking and mobile-friendly, fast-loading pages. Off-page SEO: building the website's presence and authority across the web so it ranks higher on Google and more customers find the business.</p>
+          <div class="tags" style="margin-top:15px">
+            <span class="tag">Web Development</span><span class="tag">On-Page SEO</span><span class="tag">Off-Page SEO</span>
+            <span class="tag">Google Ranking</span><span class="tag">Website Maintenance</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1021,13 +1225,13 @@
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
                 <span><small>Email me</small>yaqoobahmad.dgk@gmail.com</span><span class="go">→</span>
               </a>
-              <a class="contact-row" href="tel:+923426878920">
+              <a class="contact-row" href="tel:+923438136517">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-                <span><small>Call me</small>+92 342 6878920</span><span class="go">→</span>
+                <span><small>Call me</small>+92 343 8136517</span><span class="go">→</span>
               </a>
-              <a class="contact-row" href="https://wa.me/923426878920?text=Assalamualaikum%20Yaqoob%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20website." target="_blank" rel="noopener">
+              <a class="contact-row" href="https://wa.me/923438136517?text=Assalamualaikum%20Yaqoob%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20website." target="_blank" rel="noopener">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="#128c4a"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></span>
-                <span><small>WhatsApp</small>+92 342 6878920</span><span class="go">→</span>
+                <span><small>WhatsApp</small>+92 343 8136517</span><span class="go">→</span>
               </a>
               <div class="contact-row">
                 <span class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5b21b6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
@@ -1065,7 +1269,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 <b>Muhammad Yaqoob Ahmad</b> · Full-Stack Web Developer · Muzaffargarh, Punjab, Pakistan<br /><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a> · <a href="tel:+923426878920">+92 342 6878920</a> · <a href="https://wa.me/923426878920" target="_blank" rel="noopener">WhatsApp</a> · React · Node.js · Express</div>
+  <div class="wrap">© 2026 <b>Muhammad Yaqoob Ahmad</b> · Full-Stack Web Developer · Muzaffargarh, Punjab, Pakistan<br /><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a> · <a href="tel:+923438136517">+92 343 8136517</a> · <a href="https://wa.me/923438136517" target="_blank" rel="noopener">WhatsApp</a> · React · Node.js · Express</div>
 </footer>
 
 <!-- ============ DEMO: RESTAURANT (full-stack) ============ -->
@@ -1101,14 +1305,14 @@
             <p>Biryani, charcoal BBQ and fast food — order online, track your food, and pay cash on delivery.</p>
             <div class="cta-row">
               <button class="cta cta-r" data-view-btn="menu" type="button">See Full Menu</button>
-              <a class="cta cta-light" href="tel:+923426878920">Call to Order</a>
+              <a class="cta cta-light" href="tel:+923438136517">Call to Order</a>
             </div>
           </div>
         </div>
         <div class="stat-strip">
           <div class="stat-box"><b>4.8 ★</b><span>Customer rating</span></div>
           <div class="stat-box"><b>30 min</b><span>Average delivery</span></div>
-          <div class="stat-box"><b>9 dishes</b><span>Biryani · BBQ · Fast food</span></div>
+          <div class="stat-box"><b>18 dishes</b><span>Biryani · BBQ · Fast food</span></div>
           <div class="stat-box"><b>Rs 0</b><span>Delivery over Rs 1,000</span></div>
         </div>
         <div class="app-sec">
@@ -1124,6 +1328,53 @@
             <div class="feat"><div class="ic" style="background:#dcfce7;color:#166534"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h4>3. Track &amp; enjoy</h4><p>Watch your order go from kitchen to your door, step by step.</p></div>
           </div>
         </div>
+
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Browse by craving</h3><p>Tap a category — the full menu opens with that filter already applied.</p></div></div>
+          <div class="cat-grid">
+            <button class="cat-card" type="button" data-r-cat-jump="biryani"><span class="ic" style="background:#b45309">B</span><h4>Biryani &amp; Rice</h4><p>Chicken biryani, beef pulao and vegetable biryani, layered fresh every hour.</p><span class="go">See dishes →</span></button>
+            <button class="cat-card" type="button" data-r-cat-jump="bbq"><span class="ic" style="background:#991b1b">Q</span><h4>Charcoal BBQ</h4><p>Tikka, seekh kebab and malai boti straight off the coals.</p><span class="go">See dishes →</span></button>
+            <button class="cat-card" type="button" data-r-cat-jump="desi"><span class="ic" style="background:#92400e">K</span><h4>Desi &amp; Karahi</h4><p>Karahi, handi, daal and sabzi — ghar jaisa khana, restaurant style.</p><span class="go">See dishes →</span></button>
+            <button class="cat-card" type="button" data-r-cat-jump="desserts"><span class="ic" style="background:#be185d">D</span><h4>Desserts &amp; Drinks</h4><p>Gulab jamun, kheer, sweet lassi and mint margarita to finish.</p><span class="go">See dishes →</span></button>
+          </div>
+        </div>
+        <div class="deal-banner deal-r">
+          <span class="badge badge-amber">Family Deal · Every Friday</span>
+          <h3 style="margin-top:14px">Family Feast for 4–5 people — only Rs 1,999</h3>
+          <p>2 chicken biryani, 4 seekh kebab, 1 chicken tikka, loaded fries and a 1.5 litre drink. Order online, pay cash on delivery, and delivery is free.</p>
+          <button class="cta cta-w" data-view-btn="menu" type="button">Order the Family Feast</button>
+        </div>
+        <div class="app-sec">
+          <div class="story-split">
+            <div class="story-art" style="background:linear-gradient(160deg,#7f1d1d,#b45309)"><span>Since 2016 · Muzaffargarh</span><b>One kitchen,<br />three generations<br />of taste.</b></div>
+            <div class="story-copy">
+              <h3>Our story</h3>
+              <p>Zaiqa started as a small family kitchen on Main Bazaar Road. Today we serve hundreds of families across Muzaffargarh — but every biryani is still layered by hand and every kebab still meets real charcoal.</p>
+              <p>We built this website so ordering feels as easy as sitting at our table: see the full menu, order in a minute, and watch your food travel from our kitchen to your door.</p>
+              <div class="stat-strip" style="grid-template-columns:1fr 1fr;margin:18px 0 0">
+                <div class="stat-box"><b>25,000+</b><span>Orders delivered</span></div>
+                <div class="stat-box"><b>18 dishes</b><span>Fresh every day</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>What customers say</h3><p>Real words from real orders in Muzaffargarh.</p></div></div>
+          <div class="review-grid">
+            <div class="review"><div class="stars">★★★★★</div><p>“Biryani bilkul garam pohanchi, aur order tracking dekh kar pata chal gaya khana kab aayega. Ab har Friday yahin se order hota hai.”</p><div class="who"><i style="background:#b45309">F</i><div><b>Fatima Noor</b><span>College Road · 40+ orders</span></div></div></div>
+            <div class="review"><div class="stars">★★★★★</div><p>“Seekh kebab aur malai boti ka taste kamaal hai. Cash on delivery hai, is liye card ki tension bhi nahi.”</p><div class="who"><i style="background:#991b1b">A</i><div><b>Ali Hamza</b><span>Main Bazaar · Regular customer</span></div></div></div>
+            <div class="review"><div class="stars">★★★★☆</div><p>“Family deal mein poora khandan kha leta hai aur daam bhi munasib. Website se order karna phone se zyada asaan hai.”</p><div class="who"><i style="background:#0d9488">S</i><div><b>Shazia Bibi</b><span>Model Town · Family orders</span></div></div></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Common questions</h3></div></div>
+          <div class="faq-list">
+            <details><summary>Delivery kitni dair mein hoti hai?</summary><p>Muzaffargarh city mein average 30 minute. Order karne ke baad aap “My Orders” mein live status dekh sakte hain — Placed, Preparing, On the Way, Delivered.</p></details>
+            <details><summary>Payment kaise karni hai?</summary><p>Cash on Delivery sab se asaan hai — khana milne par paise dein. Card payment bhi checkout par available hai.</p></details>
+            <details><summary>Delivery charges kitne hain?</summary><p>Rs 1,000 se zyada ke order par delivery bilkul free. Us se kam par sirf Rs 100.</p></details>
+            <details><summary>Bulk ya shaadi ka order ho sakta hai?</summary><p>Ji bilkul. Contact page se message bhejein ya call karein — 20 se 200 logon tak ka khana tayyar ho jata hai.</p></details>
+          </div>
+        </div>
       </div>
 
       <!-- MENU -->
@@ -1136,6 +1387,8 @@
           <button class="pill" data-cat="biryani" type="button">Biryani &amp; Rice</button>
           <button class="pill" data-cat="bbq" type="button">BBQ</button>
           <button class="pill" data-cat="fastfood" type="button">Fast Food</button>
+          <button class="pill" data-cat="desi" type="button">Desi &amp; Karahi</button>
+          <button class="pill" data-cat="desserts" type="button">Desserts &amp; Drinks</button>
         </div>
         <div class="menu-grid" id="menuGrid"></div>
         <div class="order-bar">
@@ -1181,7 +1434,7 @@
         <div class="contact-grid">
           <div class="panel">
             <div class="info-row"><span class="ic" style="background:#fee2e2;color:#991b1b"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>Address</b><span>Main Bazaar Road, Muzaffargarh, Punjab</span></div></div>
-            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923426878920">+92 342 6878920</a></div></div>
+            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923438136517">+92 343 8136517</a></div></div>
             <div class="info-row"><span class="ic" style="background:#fef3c7;color:#92400e"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Opening hours</b><span>Every day, 11 AM – 11 PM</span></div></div>
             <div class="info-row"><span class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><b>Email</b><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a></div></div>
           </div>
@@ -1248,7 +1501,7 @@
             <p>Electronics, fashion and home essentials — delivered to your door with easy returns.</p>
             <div class="cta-row">
               <button class="cta cta-s" id="shopNowBtn" type="button">Shop Now</button>
-              <a class="cta cta-light" href="https://wa.me/923426878920" target="_blank" rel="noopener">WhatsApp Us</a>
+              <a class="cta cta-light" href="https://wa.me/923438136517" target="_blank" rel="noopener">WhatsApp Us</a>
             </div>
           </div>
         </div>
@@ -1274,6 +1527,46 @@
           <button class="pill" data-cat="home" type="button">Home</button>
         </div>
         <div class="prod-grid" id="prodGrid"></div>
+
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Shop by category</h3><p>Tap a category — the product list filters itself instantly.</p></div></div>
+          <div class="cat-grid cols3">
+            <button class="cat-card" type="button" data-s-cat-jump="electronics"><span class="ic" style="background:#0f766e">E</span><h4>Electronics</h4><p>Earbuds, smart watches, speakers and everyday gadgets with warranty.</p><span class="go">Shop electronics →</span></button>
+            <button class="cat-card" type="button" data-s-cat-jump="fashion"><span class="ic" style="background:#be185d">F</span><h4>Fashion</h4><p>Kurtas, shoes, wallets and bags — stitched, checked and ready to wear.</p><span class="go">Shop fashion →</span></button>
+            <button class="cat-card" type="button" data-s-cat-jump="home"><span class="ic" style="background:#b45309">H</span><h4>Home &amp; Kitchen</h4><p>Cookware, lamps, bedding and small things that make home better.</p><span class="go">Shop home →</span></button>
+          </div>
+        </div>
+        <div class="deal-banner deal-s">
+          <span class="badge badge-teal">Weekend Sale · Up to 30% off</span>
+          <h3 style="margin-top:14px">Electronics sale — earbuds, watches &amp; speakers</h3>
+          <p>Har product par purani price kata hua nazar aata hai taake aap ko asal bachat pata chale. Cash on delivery poore Pakistan mein, aur 7 din easy return.</p>
+          <button class="cta cta-w" type="button" data-s-cat-jump="electronics">See Sale Products</button>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Why shop at BazaarStore?</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><div class="ic" style="background:#ccfbf1;color:#0f766e"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h4>Checked before dispatch</h4><p>Every parcel is opened, checked and packed on camera before it leaves our warehouse.</p></div>
+            <div class="feat"><div class="ic" style="background:#fef3c7;color:#92400e"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>2–4 day delivery</h4><p>Multan aur Muzaffargarh mein aksar agle din, baqi Pakistan mein 2–4 din.</p></div>
+            <div class="feat"><div class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div><h4>7-day easy returns</h4><p>Product pasand na aaye ya kharab nikle — 7 din ke andar wapas, paisay wapas.</p></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Customer reviews</h3><p>4.7 average from verified orders.</p></div></div>
+          <div class="review-grid">
+            <div class="review"><div class="stars">★★★★★</div><p>“Earbuds order kiye, do din mein Multan pohanch gaye. Packing aur quality dono behtareen.”</p><div class="who"><i style="background:#0f766e">U</i><div><b>Usman Tariq</b><span>Cantt, Multan · Verified order</span></div></div></div>
+            <div class="review"><div class="stars">★★★★★</div><p>“Kurta ka size change karwana tha, WhatsApp par baat hui aur naya size bhej diya. Service kamaal hai.”</p><div class="who"><i style="background:#be185d">A</i><div><b>Ayesha Khan</b><span>Model Town, Multan</span></div></div></div>
+            <div class="review"><div class="stars">★★★★☆</div><p>“Price bazaar se kam aur cash on delivery. Order tracking se pata chalta raha parcel kahan hai.”</p><div class="who"><i style="background:#0369a1">B</i><div><b>Bilal Ahmed</b><span>Muzaffargarh · Repeat buyer</span></div></div></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Common questions</h3></div></div>
+          <div class="faq-list">
+            <details><summary>Order kaise track karoon?</summary><p>Login kar ke “My Orders” kholein — wahan har parcel ka live status milta hai: Placed, Packed, Shipped, Delivered.</p></details>
+            <details><summary>Cash on Delivery available hai?</summary><p>Ji, poore Pakistan mein. Parcel milne par courier ko paise dein — pehle kuch nahi dena.</p></details>
+            <details><summary>Return kaise hoga?</summary><p>7 din ke andar Contact page ya WhatsApp par message karein. Product wapas milte hi paisay wapas ya replacement bhej diya jata hai.</p></details>
+            <details><summary>Wholesale rates mil sakte hain?</summary><p>50+ pieces par wholesale price milti hai. Contact page se apni shop ki detail bhejein, hum rate list bhej dein ge.</p></details>
+          </div>
+        </div>
       </div>
 
       <!-- CHECKOUT -->
@@ -1311,7 +1604,7 @@
         <div class="contact-grid">
           <div class="panel">
             <div class="info-row"><span class="ic" style="background:#ccfbf1;color:#115e59"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>Warehouse</b><span>Multan Road, Muzaffargarh, Punjab</span></div></div>
-            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923426878920">+92 342 6878920</a></div></div>
+            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923438136517">+92 343 8136517</a></div></div>
             <div class="info-row"><span class="ic" style="background:#fef3c7;color:#92400e"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Support hours</b><span>Mon–Sat, 9 AM – 9 PM</span></div></div>
             <div class="info-row"><span class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><b>Email</b><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a></div></div>
           </div>
@@ -1390,7 +1683,7 @@
             <div class="field full"><label for="taskInput">Task</label>
               <input id="taskInput" type="text" placeholder="e.g. Finish React project" autocomplete="off" maxlength="90" /></div>
             <div class="field"><label for="taskProject">Project</label>
-              <select id="taskProject"><option>Portfolio</option><option>Client Work</option><option>Study</option><option>Personal</option></select></div>
+              <select id="taskProject"><option>Portfolio</option><option>Client Work</option><option>Study</option><option>Personal</option><option>Freelance</option></select></div>
             <div class="field"><label for="taskPriority">Priority</label>
               <select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div>
           </div>
@@ -1400,6 +1693,30 @@
           <div class="search-box"><input id="taskSearch" type="search" placeholder="Search tasks…" aria-label="Search tasks" /></div>
         </div>
         <div class="board" id="taskBoard"></div>
+
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Your projects at a glance</h3><p>Har project ki progress — board par task move karein, numbers khud badal jate hain.</p></div></div>
+          <div class="feat-grid cols4">
+            <div class="feat"><h4>Portfolio</h4><p>Website, demos aur GitHub — client ko dikhane ke liye.</p><div class="progress-track"><div class="progress-fill" style="width:75%"></div></div><p style="margin-top:9px"><b>75%</b> complete</p></div>
+            <div class="feat"><h4>Client Work</h4><p>Backend, login aur admin dashboard wale kaam.</p><div class="progress-track"><div class="progress-fill" style="width:50%"></div></div><p style="margin-top:9px"><b>50%</b> complete</p></div>
+            <div class="feat"><h4>Study</h4><p>BSCS assignments aur semester ki tayyari.</p><div class="progress-track"><div class="progress-fill" style="width:33%"></div></div><p style="margin-top:9px"><b>33%</b> complete</p></div>
+            <div class="feat"><h4>Personal</h4><p>Job applications aur roz ke kaam.</p><div class="progress-track"><div class="progress-fill" style="width:60%"></div></div><p style="margin-top:9px"><b>60%</b> complete</p></div>
+          </div>
+        </div>
+        <div class="deal-banner deal-t">
+          <span class="badge badge-violet">Weekly Focus</span>
+          <h3 style="margin-top:14px">Is hafte ka goal: portfolio live, 5 jobs par apply</h3>
+          <p>TaskFlow har change backend mein save karta hai aur Activity Log mein likh deta hai — taake aap ko hamesha pata ho kaam kahan tak pohancha.</p>
+          <button class="cta cta-w" data-view-btn="activity" type="button">See Activity Log</button>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Built for real work</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><div class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h4>Three-column board</h4><p>To Do, In Progress, Done — ek nazar mein poora din samajh aa jata hai.</p></div>
+            <div class="feat"><div class="ic" style="background:#fee2e2;color:#991b1b"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V4h11l-2 4 2 4H4"/></svg></div><h4>Priorities that stand out</h4><p>High priority tasks laal badge ke saath — zaroori kaam kabhi chhupta nahi.</p></div>
+            <div class="feat"><div class="ic" style="background:#dcfce7;color:#166534"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h4>Saved through the API</h4><p>Add, move ya delete — har action Express backend tak jata hai. API Console mein khud dekhein.</p></div>
+          </div>
+        </div>
       </div>
 
       <div class="view" data-view="activity">
@@ -1409,6 +1726,425 @@
       </div>
 
       <footer class="app-footer"><b>TaskFlow</b><span>Personal productivity app</span><span class="sp"></span>
+        <span>Built by Muhammad Yaqoob Ahmad · React + Node.js + Express</span></footer>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============ DEMO: CLINIC (full-stack) ============ -->
+<div class="demo" id="demo-clinic" role="dialog" aria-modal="true" aria-label="Sehat Clinic live demo website">
+  <div class="demo-bar">
+    <button class="back" data-close>← Back to Portfolio</button>
+    <b>Sehat Clinic</b><span>Full-stack demo — React + Node.js + Express</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll">
+    <div class="demo-inner">
+      <nav class="app-nav" aria-label="Sehat Clinic">
+        <span class="app-brand" style="color:#075985">Sehat<span style="color:#0d9488">Clinic</span></span>
+        <div class="app-links" data-nav="clinic">
+          <button class="on" data-view-btn="home" type="button">Home</button>
+          <button data-view-btn="doctors" type="button">Doctors</button>
+          <button data-view-btn="book" type="button">Book Appointment</button>
+          <button data-view-btn="appointments" type="button">My Appointments</button>
+          <button data-view-btn="admin" type="button">Admin</button>
+        </div>
+        <div class="app-actions"><span data-auth-slot></span></div>
+      </nav>
+
+      <div class="view on" data-view="home">
+        <div class="hero-panel hero-c">
+          <span class="badge badge-teal">Muzaffargarh · Mon–Sat, 9 AM – 9 PM</span>
+          <h2 style="margin-top:16px">Doctor ki appointment,<br />bina line mein lage.</h2>
+          <p>Choose your doctor, pick a date and time slot, and walk in when your turn comes. Confirmation and reminders — sab online.</p>
+          <div class="cta-row">
+            <button class="cta cta-w" data-view-btn="book" type="button">Book Appointment</button>
+            <button class="cta cta-light" data-view-btn="doctors" type="button">Meet Our Doctors</button>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box"><b>8 doctors</b><span>4 departments</span></div>
+          <div class="stat-box"><b>4.9 ★</b><span>Patient rating</span></div>
+          <div class="stat-box"><b>15 min</b><span>Average wait with booking</span></div>
+          <div class="stat-box"><b>Same day</b><span>Slots usually available</span></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Our departments</h3><p>Tap a department to see its doctors.</p></div></div>
+          <div class="cat-grid">
+            <button class="cat-card" type="button" data-cl-cat-jump="general"><span class="ic" style="background:#0369a1">G</span><h4>General Medicine</h4><p>Fever, flu, blood pressure, sugar and everyday health problems.</p><span class="go">See doctors →</span></button>
+            <button class="cat-card" type="button" data-cl-cat-jump="child"><span class="ic" style="background:#0d9488">C</span><h4>Child Specialist</h4><p>Bachon ki sehat, vaccination aur growth check-up.</p><span class="go">See doctors →</span></button>
+            <button class="cat-card" type="button" data-cl-cat-jump="skin"><span class="ic" style="background:#be185d">S</span><h4>Skin &amp; Hair</h4><p>Acne, allergy, hair fall aur skin treatment.</p><span class="go">See doctors →</span></button>
+            <button class="cat-card" type="button" data-cl-cat-jump="dental"><span class="ic" style="background:#7c3aed">D</span><h4>Dental Care</h4><p>Daant dard, filling, scaling aur smile care.</p><span class="go">See doctors →</span></button>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Most booked doctors</h3><p>Patients in Muzaffargarh trust them most.</p></div>
+            <span class="sp"></span><button class="pill" data-view-btn="doctors" type="button">All doctors →</button></div>
+          <div class="prod-grid" id="doctorHome"></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>How booking works</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><div class="ic" style="background:#e0f2fe;color:#0369a1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h4>1. Choose a doctor</h4><p>Department, fees aur timings dekh kar apna doctor chunein.</p></div>
+            <div class="feat"><div class="ic" style="background:#ccfbf1;color:#0f766e"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h4>2. Pick date &amp; time</h4><p>Khali slots nazar aate hain — jo waqt suit kare, wohi book karein.</p></div>
+            <div class="feat"><div class="ic" style="background:#dcfce7;color:#166534"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h4>3. Walk in on time</h4><p>Appointment confirm ho jati hai; “My Appointments” mein status dekhein.</p></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Patient reviews</h3></div></div>
+          <div class="review-grid">
+            <div class="review"><div class="stars">★★★★★</div><p>“Online booking ki wajah se sirf 10 minute intezaar karna para. Doctor sahab ne tasalli se check kiya.”</p><div class="who"><i style="background:#0369a1">M</i><div><b>Muhammad Ramzan</b><span>General Medicine patient</span></div></div></div>
+            <div class="review"><div class="stars">★★★★★</div><p>“Beti ki vaccination ke liye appointment li, waqt par number aa gaya. Staff bhi bohat acha hai.”</p><div class="who"><i style="background:#0d9488">A</i><div><b>Amina Bibi</b><span>Child Specialist patient</span></div></div></div>
+            <div class="review"><div class="stars">★★★★☆</div><p>“Daant ke ilaaj ki fees pehle se website par likhi thi, koi surprise nahi hua. Yehi imandari chahiye.”</p><div class="who"><i style="background:#7c3aed">H</i><div><b>Hassan Ali</b><span>Dental patient</span></div></div></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Common questions</h3></div></div>
+          <div class="faq-list">
+            <details><summary>Appointment cancel ho sakti hai?</summary><p>Ji, “My Appointments” mein ja kar ek tap se cancel kar dein. Slot kisi aur mareez ko mil jata hai.</p></details>
+            <details><summary>Fees kab deni hain?</summary><p>Clinic par visit ke waqt. Website par har doctor ki fees pehle se wazeh likhi hoti hai.</p></details>
+            <details><summary>Emergency ho to?</summary><p>Emergency mein foran call karein ya qareebi hospital jayein — online booking aam check-up ke liye hai.</p></details>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" data-view="doctors">
+        <div class="toolbar">
+          <div class="search-box"><input id="doctorSearch" type="search" placeholder="Search doctors… e.g. skin" aria-label="Search doctors" /></div>
+        </div>
+        <div class="r-filters" id="doctorFilters" style="margin-top:16px">
+          <button class="pill on" data-cat="all" type="button">All Doctors</button>
+          <button class="pill" data-cat="general" type="button">General</button>
+          <button class="pill" data-cat="child" type="button">Child</button>
+          <button class="pill" data-cat="skin" type="button">Skin</button>
+          <button class="pill" data-cat="dental" type="button">Dental</button>
+        </div>
+        <div class="prod-grid" id="doctorGrid"></div>
+      </div>
+
+      <div class="view" data-view="book">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Book an appointment</h3><p>Doctor, date aur time chunein — confirmation foran mil jayegi.</p></div></div>
+        <form class="panel" id="bookForm">
+          <div class="form-grid">
+            <div class="field full"><label for="bkDoctor">Doctor</label><select id="bkDoctor" required></select></div>
+            <div class="field"><label for="bkDate">Date</label><input id="bkDate" type="date" required /></div>
+            <div class="field"><label for="bkName">Patient name</label><input id="bkName" required placeholder="e.g. Ahmed Raza" /></div>
+            <div class="field full"><label>Time slot</label><div class="slot-grid" id="slotGrid"></div></div>
+            <div class="field"><label for="bkPhone">Phone / WhatsApp</label><input id="bkPhone" required placeholder="03xx xxxxxxx" /></div>
+            <div class="field"><label for="bkReason">Reason (optional)</label><input id="bkReason" placeholder="e.g. Bukhaar aur khansi" /></div>
+          </div>
+          <button class="big-btn" style="background:#0369a1" type="submit" id="bkBtn">Confirm Appointment</button>
+        </form>
+      </div>
+
+      <div class="view" data-view="appointments">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>My Appointments</h3><p>Your booked visits, straight from the backend.</p></div></div>
+        <div id="apptList"></div>
+      </div>
+
+      <div class="view" data-view="admin">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Reception Dashboard</h3><p>What clinic staff sees — bookings, revenue and doctor availability.</p></div></div>
+        <div class="stat-strip" id="clAdminStats"></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Appointments</h3><p>Status badlein, patient ki screen par bhi badal jayega.</p></div></div>
+          <div class="admin-table" id="clAdminAppts"></div></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Doctor availability</h3></div></div>
+          <div class="admin-table" id="clAdminDoctors"></div></div>
+      </div>
+
+      <footer class="app-footer"><b>Sehat Clinic</b><span>Main Bazaar Road, Muzaffargarh</span><span class="sp"></span>
+        <span>Built by Muhammad Yaqoob Ahmad · React + Node.js + Express</span></footer>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DEMO: PROPERTY (full-stack) ============ -->
+<div class="demo" id="demo-property" role="dialog" aria-modal="true" aria-label="GharBazaar Properties live demo website">
+  <div class="demo-bar">
+    <button class="back" data-close>← Back to Portfolio</button>
+    <b>GharBazaar Properties</b><span>Full-stack demo — React + Node.js + Express</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll">
+    <div class="demo-inner">
+      <nav class="app-nav" aria-label="GharBazaar Properties">
+        <span class="app-brand" style="color:#92400e">Ghar<span style="color:#b45309">Bazaar</span></span>
+        <div class="app-links" data-nav="property">
+          <button class="on" data-view-btn="home" type="button">Home</button>
+          <button data-view-btn="listings" type="button">Listings</button>
+          <button data-view-btn="favourites" type="button">Favourites · <span id="favCount">0</span></button>
+          <button data-view-btn="contact" type="button">Sell / Enquire</button>
+          <button data-view-btn="admin" type="button">Admin</button>
+        </div>
+        <div class="app-actions"><span data-auth-slot></span></div>
+      </nav>
+
+      <div class="view on" data-view="home">
+        <div class="hero-panel hero-p">
+          <span class="badge badge-amber">Muzaffargarh · Multan · Verified listings</span>
+          <h2 style="margin-top:16px">Apna ghar,<br />apni qeemat par.</h2>
+          <p>Houses, plots, flats and shops — har listing ki qeemat, size aur area wazeh. Pasand aaye to favourite karein aur agent se baat karein.</p>
+          <div class="cta-row">
+            <button class="cta cta-w" data-view-btn="listings" type="button">See All Listings</button>
+            <button class="cta cta-light" data-view-btn="contact" type="button">Sell Your Property</button>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box"><b>9 listings</b><span>Live right now</span></div>
+          <div class="stat-box"><b>2 cities</b><span>Muzaffargarh &amp; Multan</span></div>
+          <div class="stat-box"><b>Verified</b><span>Documents checked</span></div>
+          <div class="stat-box"><b>Rs 0</b><span>Buyer commission on plots</span></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Featured properties</h3><p>Sab se zyada dekhi janay wali listings.</p></div>
+            <span class="sp"></span><button class="pill" data-view-btn="listings" type="button">All listings →</button></div>
+          <div class="prod-grid cols3" id="propHome"></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Popular areas</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><h4>Model Town, Multan</h4><p>School, bazaar aur hospital qareeb. 5–10 marla ke ghar sab se zyada bikte hain.</p></div>
+            <div class="feat"><h4>College Road, Muzaffargarh</h4><p>Students aur families ke liye flats aur chhote ghar munasib qeemat par.</p></div>
+            <div class="feat"><h4>Main Bazaar, Muzaffargarh</h4><p>Dukanein aur commercial plots — karobar ke liye behtareen jagah.</p></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>How buying works</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><div class="ic" style="background:#fef3c7;color:#92400e"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h4>1. Search &amp; shortlist</h4><p>Qeemat aur area ke hisaab se listings chhantein, pasandida favourite karein.</p></div>
+            <div class="feat"><div class="ic" style="background:#e0f2fe;color:#0369a1"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg></div><h4>2. Enquire online</h4><p>Ek form se agent ko message jata hai — visit ka waqt tay ho jata hai.</p></div>
+            <div class="feat"><div class="ic" style="background:#dcfce7;color:#166534"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h4>3. Verified deal</h4><p>Documents check kar ke registry tak hum saath rehte hain.</p></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Happy buyers</h3></div></div>
+          <div class="review-grid">
+            <div class="review"><div class="stars">★★★★★</div><p>“Model Town mein 5 marla ghar website par dekha, do din mein visit aur hafta mein deal ho gayi.”</p><div class="who"><i style="background:#92400e">I</i><div><b>Imran Shahid</b><span>Bought in Multan</span></div></div></div>
+            <div class="review"><div class="stars">★★★★★</div><p>“Plot ki qeemat aur location sab wazeh tha, koi chhupa kharcha nahi. Agent bohat cooperative tha.”</p><div class="who"><i style="background:#0f766e">N</i><div><b>Nazia Parveen</b><span>Bought a plot</span></div></div></div>
+            <div class="review"><div class="stars">★★★★☆</div><p>“Apni dukaan bechni thi, listing lagte hi enquiries aana shuru ho gayin. Admin panel mein sab nazar aata hai.”</p><div class="who"><i style="background:#0369a1">R</i><div><b>Rana Aslam</b><span>Sold a shop</span></div></div></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Common questions</h3></div></div>
+          <div class="faq-list">
+            <details><summary>Listings verified hoti hain?</summary><p>Har property ke documents aur malik ki pehchan check kar ke listing lagti hai. Sold ho janay par listing band kar di jati hai.</p></details>
+            <details><summary>Visit kaise book karoon?</summary><p>Listing par “Enquire” dabayein, apna number likhein — agent call kar ke visit ka waqt tay kar dega.</p></details>
+            <details><summary>Apni property kaise bechoon?</summary><p>“Sell / Enquire” page se detail bhejein. Hum photo aur qeemat ke saath listing laga dein ge.</p></details>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" data-view="listings">
+        <div class="toolbar">
+          <div class="search-box"><input id="propSearch" type="search" placeholder="Search area or property… e.g. Model Town" aria-label="Search properties" /></div>
+          <select id="propSort" aria-label="Sort properties">
+            <option value="featured">Sort: Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+        <div class="r-filters" id="propFilters" style="margin-top:16px">
+          <button class="pill on" data-cat="all" type="button">All</button>
+          <button class="pill" data-cat="house" type="button">Houses</button>
+          <button class="pill" data-cat="plot" type="button">Plots</button>
+          <button class="pill" data-cat="flat" type="button">Flats</button>
+          <button class="pill" data-cat="commercial" type="button">Commercial</button>
+        </div>
+        <div class="prod-grid cols3" id="propGrid"></div>
+      </div>
+
+      <div class="view" data-view="favourites">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Your Favourites</h3><p>Properties you saved to think about.</p></div></div>
+        <div id="favGrid"></div>
+      </div>
+
+      <div class="view" data-view="contact">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Sell or enquire</h3><p>Property bechni hai ya kisi listing par sawal hai — message bhejein.</p></div></div>
+        <div class="contact-grid">
+          <div class="panel">
+            <div class="info-row"><span class="ic" style="background:#fef3c7;color:#92400e"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>Office</b><span>Main Bazaar Road, Muzaffargarh</span></div></div>
+            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923438136517">+92 343 8136517</a></div></div>
+            <div class="info-row"><span class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Office hours</b><span>Mon–Sat, 10 AM – 8 PM</span></div></div>
+          </div>
+          <form class="panel" id="pContactForm">
+            <h3>Send an enquiry</h3>
+            <div class="form-grid">
+              <div class="field"><label for="pcName">Your name</label><input id="pcName" required placeholder="Your name" /></div>
+              <div class="field"><label for="pcEmail">Your email</label><input id="pcEmail" type="email" required placeholder="you@example.com" /></div>
+              <div class="field full"><label for="pcSubject">Subject</label><input id="pcSubject" required placeholder="e.g. Visit for Model Town house" /></div>
+              <div class="field full"><label for="pcMsg">Message</label><textarea id="pcMsg" required placeholder="Apna number aur sawal likhein…"></textarea></div>
+            </div>
+            <button class="big-btn" style="background:#92400e" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="view" data-view="admin">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Agent Dashboard</h3><p>Listings, enquiries aur total portfolio value.</p></div></div>
+        <div class="stat-strip" id="pAdminStats"></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Listings</h3><p>Sold ho jaye to availability band kar dein.</p></div></div>
+          <div class="admin-table" id="pAdminListings"></div></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Add a listing</h3></div></div>
+          <form class="panel" id="addListingForm">
+            <div class="form-grid">
+              <div class="field"><label for="nlTitle">Title</label><input id="nlTitle" required placeholder="e.g. 7 Marla House, Model Town" /></div>
+              <div class="field"><label for="nlPrice">Price (Rs)</label><input id="nlPrice" type="number" min="1" required placeholder="8500000" /></div>
+              <div class="field"><label for="nlCat">Type</label>
+                <select id="nlCat"><option value="house">House</option><option value="plot">Plot</option><option value="flat">Flat</option><option value="commercial">Commercial</option></select></div>
+              <div class="field"><label for="nlArea">Area</label><input id="nlArea" required placeholder="e.g. Model Town, Multan" /></div>
+              <div class="field full"><label for="nlDesc">Description</label><input id="nlDesc" placeholder="Short description — rooms, road, nearby…" /></div>
+            </div>
+            <button class="big-btn" style="background:#92400e" type="submit">Publish Listing</button>
+          </form></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Enquiry inbox</h3></div></div>
+          <div id="pAdminMsgs"></div></div>
+      </div>
+
+      <footer class="app-footer"><b>GharBazaar Properties</b><span>Muzaffargarh · Multan</span><span class="sp"></span>
+        <span>Built by Muhammad Yaqoob Ahmad · React + Node.js + Express</span></footer>
+    </div>
+  </div>
+</div>
+
+<!-- ============ DEMO: ACADEMY (full-stack) ============ -->
+<div class="demo" id="demo-academy" role="dialog" aria-modal="true" aria-label="Ilm Academy live demo website">
+  <div class="demo-bar">
+    <button class="back" data-close>← Back to Portfolio</button>
+    <b>Ilm Academy</b><span>Full-stack demo — React + Node.js + Express</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll">
+    <div class="demo-inner">
+      <nav class="app-nav" aria-label="Ilm Academy">
+        <span class="app-brand" style="color:#9d174d">Ilm<span style="color:#7c3aed">Academy</span></span>
+        <div class="app-links" data-nav="academy">
+          <button class="on" data-view-btn="home" type="button">Home</button>
+          <button data-view-btn="courses" type="button">Courses</button>
+          <button data-view-btn="learning" type="button">My Learning</button>
+          <button data-view-btn="contact" type="button">Contact</button>
+          <button data-view-btn="admin" type="button">Admin</button>
+        </div>
+        <div class="app-actions"><span data-auth-slot></span></div>
+      </nav>
+
+      <div class="view on" data-view="home">
+        <div class="hero-panel hero-a">
+          <span class="badge badge-violet">Online classes · Certificate included</span>
+          <h2 style="margin-top:16px">Skill seekho,<br />rozgaar kamao.</h2>
+          <p>Web development, design, office aur spoken English — ghar baithe seekhein, lesson by lesson progress track karein, certificate lein.</p>
+          <div class="cta-row">
+            <button class="cta cta-w" data-view-btn="courses" type="button">Browse Courses</button>
+            <button class="cta cta-light" data-view-btn="learning" type="button">My Learning</button>
+          </div>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-box"><b>9 courses</b><span>4 categories</span></div>
+          <div class="stat-box"><b>4.8 ★</b><span>Student rating</span></div>
+          <div class="stat-box"><b>Certificate</b><span>Har course ke end par</span></div>
+          <div class="stat-box"><b>Lifetime</b><span>Course access</span></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Course categories</h3><p>Tap a category — catalogue filter ho jata hai.</p></div></div>
+          <div class="cat-grid">
+            <button class="cat-card" type="button" data-a-cat-jump="web"><span class="ic" style="background:#7c3aed">W</span><h4>Web Development</h4><p>HTML, CSS, React, Node.js — website banana seekhein.</p><span class="go">See courses →</span></button>
+            <button class="cat-card" type="button" data-a-cat-jump="design"><span class="ic" style="background:#be185d">D</span><h4>Design</h4><p>Graphic design aur social media posts banana.</p><span class="go">See courses →</span></button>
+            <button class="cat-card" type="button" data-a-cat-jump="office"><span class="ic" style="background:#0369a1">O</span><h4>Office Skills</h4><p>MS Word, Excel, typing — daftar ki naukri ke liye.</p><span class="go">See courses →</span></button>
+            <button class="cat-card" type="button" data-a-cat-jump="english"><span class="ic" style="background:#0f766e">E</span><h4>Spoken English</h4><p>Roz marra English bolna, interview ki tayyari.</p><span class="go">See courses →</span></button>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Most popular courses</h3><p>Students sab se zyada yehi lete hain.</p></div>
+            <span class="sp"></span><button class="pill" data-view-btn="courses" type="button">All courses →</button></div>
+          <div class="prod-grid cols3" id="courseHome"></div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Meet your instructors</h3></div></div>
+          <div class="feat-grid">
+            <div class="feat"><h4>Muhammad Yaqoob Ahmad</h4><p><b>Web Development</b> — React, Node.js aur Express ke full-stack projects banana sikhate hain.</p></div>
+            <div class="feat"><h4>Miss Areeba Khan</h4><p><b>Design</b> — Photoshop aur Canva se professional designs, step by step.</p></div>
+            <div class="feat"><h4>Sir Naveed Akhtar</h4><p><b>Office &amp; English</b> — 10 saal ka teaching experience, asaan Urdu mein samjhate hain.</p></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Student reviews</h3></div></div>
+          <div class="review-grid">
+            <div class="review"><div class="stars">★★★★★</div><p>“React course ke baad pehli freelance website bana kar paisay kamaye. Har lesson practical hai.”</p><div class="who"><i style="background:#7c3aed">Z</i><div><b>Zainab Tariq</b><span>React course student</span></div></div></div>
+            <div class="review"><div class="stars">★★★★★</div><p>“Excel seekh kar daftar mein data entry ki naukri mil gayi. Certificate bhi kaam aaya.”</p><div class="who"><i style="background:#0369a1">W</i><div><b>Waqas Ahmed</b><span>Office course student</span></div></div></div>
+            <div class="review"><div class="stars">★★★★☆</div><p>“English bolne ka confidence aa gaya. Lessons chhote hain, roz ek lesson asaan hai.”</p><div class="who"><i style="background:#0f766e">F</i><div><b>Fatima Zahra</b><span>Spoken English student</span></div></div></div>
+          </div>
+        </div>
+        <div class="app-sec">
+          <div class="app-sec-head"><div><h3>Common questions</h3></div></div>
+          <div class="faq-list">
+            <details><summary>Course kaise shuru karoon?</summary><p>Course chunein, “Enrol Now” dabayein aur login karein. Course “My Learning” mein aa jata hai, wahan se lesson complete karte jayein.</p></details>
+            <details><summary>Certificate milta hai?</summary><p>Ji, saare lessons complete karne par certificate milta hai jo naukri ke liye istemal ho sakta hai.</p></details>
+            <details><summary>Fees kaise deni hain?</summary><p>Online transfer ya cash — Contact page se message karein, hum tafseel bhej dein ge. Kuch courses par qist bhi hai.</p></details>
+          </div>
+        </div>
+      </div>
+
+      <div class="view" data-view="courses">
+        <div class="toolbar">
+          <div class="search-box"><input id="courseSearch" type="search" placeholder="Search courses… e.g. react" aria-label="Search courses" /></div>
+        </div>
+        <div class="r-filters" id="courseFilters" style="margin-top:16px">
+          <button class="pill on" data-cat="all" type="button">All Courses</button>
+          <button class="pill" data-cat="web" type="button">Web Development</button>
+          <button class="pill" data-cat="design" type="button">Design</button>
+          <button class="pill" data-cat="office" type="button">Office</button>
+          <button class="pill" data-cat="english" type="button">English</button>
+        </div>
+        <div class="prod-grid cols3" id="courseGrid"></div>
+      </div>
+
+      <div class="view" data-view="learning">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>My Learning</h3><p>Your enrolled courses and lesson progress.</p></div></div>
+        <div id="learningList"></div>
+      </div>
+
+      <div class="view" data-view="contact">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Contact Ilm Academy</h3><p>Admission, fees ya course ka sawal — message bhejein.</p></div></div>
+        <div class="contact-grid">
+          <div class="panel">
+            <div class="info-row"><span class="ic" style="background:#fce7f3;color:#9d174d"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><div><b>Campus</b><span>College Road, Muzaffargarh (online bhi)</span></div></div>
+            <div class="info-row"><span class="ic" style="background:#dcfce7;color:#166534"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span><div><b>Call / WhatsApp</b><a href="tel:+923438136517">+92 343 8136517</a></div></div>
+            <div class="info-row"><span class="ic" style="background:#ede9fe;color:#5b21b6"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Class timings</b><span>Morning &amp; evening batches, online</span></div></div>
+          </div>
+          <form class="panel" id="aContactForm">
+            <h3>Send a message</h3>
+            <div class="form-grid">
+              <div class="field"><label for="acName">Your name</label><input id="acName" required placeholder="Your name" /></div>
+              <div class="field"><label for="acEmail">Your email</label><input id="acEmail" type="email" required placeholder="you@example.com" /></div>
+              <div class="field full"><label for="acSubject">Subject</label><input id="acSubject" required placeholder="e.g. React course ki fees?" /></div>
+              <div class="field full"><label for="acMsg">Message</label><textarea id="acMsg" required placeholder="Write your message…"></textarea></div>
+            </div>
+            <button class="big-btn" style="background:#9d174d" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="view" data-view="admin">
+        <div class="app-sec-head" style="margin-top:28px"><div><h3>Academy Dashboard</h3><p>Enrolments, course revenue aur student messages.</p></div></div>
+        <div class="stat-strip" id="aAdminStats"></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Courses &amp; enrolments</h3></div></div>
+          <div class="admin-table" id="aAdminCourses"></div></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Add a course</h3></div></div>
+          <form class="panel" id="addCourseForm">
+            <div class="form-grid">
+              <div class="field"><label for="ncTitle">Course title</label><input id="ncTitle" required placeholder="e.g. Bootstrap Crash Course" /></div>
+              <div class="field"><label for="ncPrice">Fee (Rs)</label><input id="ncPrice" type="number" min="1" required placeholder="4999" /></div>
+              <div class="field"><label for="ncCat">Category</label>
+                <select id="ncCat"><option value="web">Web Development</option><option value="design">Design</option><option value="office">Office</option><option value="english">English</option></select></div>
+              <div class="field"><label for="ncLessons">Lessons</label><input id="ncLessons" type="number" min="1" value="20" required /></div>
+              <div class="field full"><label for="ncDesc">Description</label><input id="ncDesc" placeholder="Short course description" /></div>
+            </div>
+            <button class="big-btn" style="background:#9d174d" type="submit">Publish Course</button>
+          </form></div>
+        <div class="app-sec"><div class="app-sec-head"><div><h3>Message inbox</h3></div></div>
+          <div id="aAdminMsgs"></div></div>
+      </div>
+
+      <footer class="app-footer"><b>Ilm Academy</b><span>Muzaffargarh · Online</span><span class="sp"></span>
         <span>Built by Muhammad Yaqoob Ahmad · React + Node.js + Express</span></footer>
     </div>
   </div>
@@ -1454,7 +2190,8 @@
   </div>
   <div class="api-routes">
     <b>POST</b> /api/auth/login · <b>GET</b> /api/menu · <b>POST</b> /api/orders · <b>PATCH</b> /api/orders/:id<br />
-    <b>GET</b> /api/products · <b>POST</b> /api/messages · <b>POST</b> /api/tasks · <b>DELETE</b> /api/tasks/:id
+    <b>GET</b> /api/products · <b>POST</b> /api/messages · <b>POST</b> /api/tasks · <b>DELETE</b> /api/tasks/:id<br />
+    <b>GET</b> /api/doctors · <b>POST</b> /api/appointments · <b>GET</b> /api/properties · <b>GET</b> /api/courses · <b>POST</b> /api/enrollments
   </div>
   <div class="api-log" id="apiLog">
     <div class="api-empty">No requests yet. Login, add something to a cart, place an order or send a message — every backend call will appear here live with its response.</div>
@@ -1505,7 +2242,7 @@
     } else toast(text);
   }
   var ce = $("copyEmail"); if (ce) ce.addEventListener("click", function(){ copyText("yaqoobahmad.dgk@gmail.com","Email"); });
-  var cp = $("copyPhone"); if (cp) cp.addEventListener("click", function(){ copyText("+92 342 6878920","Number"); });
+  var cp = $("copyPhone"); if (cp) cp.addEventListener("click", function(){ copyText("+92 343 8136517","Number"); });
   var contactForm = $("contactForm");
   if (contactForm) contactForm.addEventListener("submit", function(e){
     e.preventDefault();
@@ -1659,6 +2396,12 @@
       return { success: true, count: products.length, products: products.map(function(p){ return p.name; }) }; });
     if (id === "tasks") api("GET", "/api/tasks", null, function(){
       return { success: true, count: tasks.length, tasks: tasks.map(function(t){ return t.text; }) }; });
+    if (id === "clinic") api("GET", "/api/doctors", null, function(){
+      return { success: true, count: doctors.length, doctors: doctors.map(function(d){ return d.name; }) }; });
+    if (id === "property") api("GET", "/api/properties", null, function(){
+      return { success: true, count: properties.length, listings: properties.map(function(x){ return x.title; }) }; });
+    if (id === "academy") api("GET", "/api/courses", null, function(){
+      return { success: true, count: courses.length, courses: courses.map(function(c){ return c.title; }) }; });
   }
   function close(){
     if (openDemo){ openDemo.classList.remove("open"); openDemo = null; }
@@ -1750,7 +2493,16 @@
     {id:"d6",name:"Malai Boti",cat:"bbq",price:520,color:"#d97706",rating:4.8,time:"30 min",available:true,desc:"Creamy chicken cubes, melt-in-the-mouth soft."},
     {id:"d7",name:"Zinger Burger",cat:"fastfood",price:450,color:"#ea580c",rating:4.6,time:"15 min",available:true,desc:"Crispy fried fillet, cheese slice and house sauce."},
     {id:"d8",name:"Loaded Fries",cat:"fastfood",price:320,color:"#ca8a04",rating:4.5,time:"15 min",available:true,desc:"Cheese sauce, chicken chunks and jalapeños."},
-    {id:"d9",name:"Chicken Shawarma",cat:"fastfood",price:250,color:"#0d9488",rating:4.4,time:"10 min",available:false,desc:"Garlic sauce, pickles and grilled chicken wrap."}
+    {id:"d9",name:"Chicken Shawarma",cat:"fastfood",price:250,color:"#0d9488",rating:4.4,time:"10 min",available:false,desc:"Garlic sauce, pickles and grilled chicken wrap."},
+    {id:"d10",name:"Chicken Karahi (Half)",cat:"desi",price:950,color:"#991b1b",rating:4.9,time:"35 min",available:true,popular:true,desc:"Desi ghee, tomatoes, green chillies and ginger."},
+    {id:"d11",name:"Mutton Karahi (Half)",cat:"desi",price:1600,color:"#7f1d1d",rating:4.8,time:"45 min",available:true,desc:"Slow-cooked mutton in a rich tomato masala."},
+    {id:"d12",name:"Chicken Handi",cat:"desi",price:850,color:"#b45309",rating:4.7,time:"30 min",available:true,desc:"Creamy white handi with boneless chicken."},
+    {id:"d13",name:"Daal Fry",cat:"desi",price:300,color:"#ca8a04",rating:4.5,time:"20 min",available:true,desc:"Ghee tarka daal, served with naan or rice."},
+    {id:"d14",name:"Mix Sabzi",cat:"desi",price:280,color:"#65a30d",rating:4.4,time:"20 min",available:true,desc:"Seasonal vegetables cooked home-style."},
+    {id:"d15",name:"Gulab Jamun (4 pc)",cat:"desserts",price:180,color:"#be185d",rating:4.8,time:"10 min",available:true,desc:"Warm, soft and soaked in cardamom syrup."},
+    {id:"d16",name:"Kheer",cat:"desserts",price:200,color:"#d97706",rating:4.7,time:"10 min",available:true,desc:"Chilled rice pudding with pistachio."},
+    {id:"d17",name:"Mint Margarita",cat:"desserts",price:150,color:"#0d9488",rating:4.6,time:"5 min",available:true,desc:"Fresh mint, lemon and soda — ice cold."},
+    {id:"d18",name:"Sweet Lassi",cat:"desserts",price:180,color:"#0369a1",rating:4.7,time:"5 min",available:true,desc:"Thick Punjabi lassi with a malai top."}
   ];
   var rCart = {}, rCat = "all", rSearch = "";
   var R_STATUSES = ["Placed","Preparing","On the Way","Delivered"];
@@ -1758,7 +2510,9 @@
     {id:"ORD-1041",customer:"Fatima Noor",phone:"0300 1234567",address:"College Road, Muzaffargarh",payment:"Cash on Delivery",status:"Delivered",time:"Yesterday, 8:14 PM",total:1150,
      items:[{name:"Chicken Biryani",qty:2,price:350},{name:"Seekh Kebab (4 pc)",qty:1,price:450}]},
     {id:"ORD-1042",customer:"Ali Hamza",phone:"0345 7654321",address:"Main Bazaar, Muzaffargarh",payment:"Cash on Delivery",status:"Preparing",time:"Today, 7:02 PM",total:830,
-     items:[{name:"Chicken Tikka",qty:1,price:380},{name:"Zinger Burger",qty:1,price:450}]}
+     items:[{name:"Chicken Tikka",qty:1,price:380},{name:"Zinger Burger",qty:1,price:450}]},
+    {id:"ORD-1043",customer:"Hassan Raza",phone:"0312 4567890",address:"University Road, Multan",payment:"Card (demo)",status:"On the Way",time:"Today, 7:45 PM",total:1480,
+     items:[{name:"Chicken Karahi (Half)",qty:1,price:950},{name:"Malai Boti",qty:1,price:520}]}
   ];
   var rMessages = [
     {name:"Shazia Bibi",email:"shazia@example.com",subject:"Family dinner booking",message:"Assalamualaikum, kya Friday raat 20 logon ke liye table mil sakta hai?",time:"Today, 5:40 PM"}
@@ -1945,7 +2699,15 @@
     {id:"p5",name:"Running Shoes",cat:"fashion",price:4499,old:5999,color:"#ea580c",rating:4.7,stock:12,desc:"Lightweight sole, breathable mesh."},
     {id:"p6",name:"Leather Wallet",cat:"fashion",price:1499,old:1999,color:"#92400e",rating:4.4,stock:50,desc:"Genuine leather, 8 card slots."},
     {id:"p7",name:"Non-Stick Cookware Set",cat:"home",price:7999,old:10500,color:"#b45309",rating:4.8,stock:8,desc:"5 pieces, glass lids, easy wash."},
-    {id:"p8",name:"LED Desk Lamp",cat:"home",price:1899,old:2499,color:"#ca8a04",rating:4.3,stock:0,desc:"3 brightness levels, USB powered."}
+    {id:"p8",name:"LED Desk Lamp",cat:"home",price:1899,old:2499,color:"#ca8a04",rating:4.3,stock:0,desc:"3 brightness levels, USB powered."},
+    {id:"p9",name:"Bluetooth Speaker",cat:"electronics",price:2999,old:4200,color:"#0369a1",rating:4.6,stock:18,desc:"Deep bass, 10-hour battery, splash proof."},
+    {id:"p10",name:"Laptop Stand",cat:"electronics",price:2199,old:3000,color:"#475569",rating:4.5,stock:26,desc:"Aluminium, foldable, 6 height levels."},
+    {id:"p11",name:"Fast Charging Cable",cat:"electronics",price:699,old:1100,color:"#0f766e",rating:4.4,stock:80,desc:"USB-C braided cable, 65W fast charge."},
+    {id:"p12",name:"Ladies Handbag",cat:"fashion",price:3299,old:4500,color:"#9d174d",rating:4.6,stock:14,desc:"Premium finish, zip pockets, shoulder strap."},
+    {id:"p13",name:"Sunglasses UV400",cat:"fashion",price:1299,old:1900,color:"#1e293b",rating:4.3,stock:35,desc:"Polarized lenses, hard case included."},
+    {id:"p14",name:"Electric Kettle 1.8L",cat:"home",price:3499,old:4800,color:"#b45309",rating:4.7,stock:11,desc:"Auto shut-off, stainless steel body."},
+    {id:"p15",name:"Cotton Bed Sheet Set",cat:"home",price:2799,old:3800,color:"#7c3aed",rating:4.5,stock:22,desc:"King size, 2 pillow covers, soft cotton."},
+    {id:"p16",name:"Wall Clock",cat:"home",price:1599,old:2200,color:"#92400e",rating:4.4,stock:9,desc:"Silent sweep movement, wooden frame."}
   ];
   var sCart = {}, sCat = "all", sSearch = "", sSort = "featured";
   var S_STATUSES = ["Placed","Packed","Shipped","Delivered"];
@@ -1953,7 +2715,9 @@
     {id:"BZ-2201",customer:"Usman Tariq",phone:"0321 9876543",address:"Cantt, Multan",payment:"Cash on Delivery",status:"Shipped",time:"Yesterday, 4:20 PM",total:3798,
      items:[{name:"Wireless Earbuds",qty:1,price:3499}]},
     {id:"BZ-2202",customer:"Ayesha Khan",phone:"0333 1122334",address:"Model Town, Multan",payment:"Card (demo)",status:"Delivered",time:"2 days ago",total:4998,
-     items:[{name:"Cotton Kurta",qty:2,price:2499}]}
+     items:[{name:"Cotton Kurta",qty:2,price:2499}]},
+    {id:"BZ-2203",customer:"Mahnoor Fatima",phone:"0346 9988776",address:"Gulgasht Colony, Multan",payment:"Cash on Delivery",status:"Packed",time:"Today, 1:30 PM",total:6288,
+     items:[{name:"Ladies Handbag",qty:1,price:3299},{name:"Bluetooth Speaker",qty:1,price:2999}]}
   ];
   var sMessages = [
     {name:"Bilal Ahmed",email:"bilal@example.com",subject:"Wholesale rates?",message:"Assalamualaikum, earbuds ki wholesale price kya hogi 50 pieces par?",time:"Today, 11:15 AM"}
@@ -2178,12 +2942,22 @@
     {id:"t3",text:"Connect Node.js + Express backend",project:"Client Work",priority:"High",status:"doing"},
     {id:"t4",text:"Add login & admin dashboard",project:"Client Work",priority:"Medium",status:"doing"},
     {id:"t5",text:"Apply for developer jobs in Multan",project:"Personal",priority:"Medium",status:"todo"},
-    {id:"t6",text:"BSCS assignment — data structures",project:"Study",priority:"Low",status:"todo"}
+    {id:"t6",text:"BSCS assignment — data structures",project:"Study",priority:"Low",status:"todo"},
+    {id:"t7",text:"Add clinic booking project to portfolio",project:"Portfolio",priority:"High",status:"done"},
+    {id:"t8",text:"Write API documentation for client",project:"Client Work",priority:"Medium",status:"todo"},
+    {id:"t9",text:"Prepare for React interview questions",project:"Study",priority:"High",status:"doing"},
+    {id:"t10",text:"Update CV with new projects",project:"Personal",priority:"Medium",status:"todo"},
+    {id:"t11",text:"Push portfolio code to GitHub",project:"Portfolio",priority:"High",status:"todo"},
+    {id:"t12",text:"Design academy course pages",project:"Freelance",priority:"Medium",status:"done"}
   ];
   var activity = [
     {text:"Task completed: Design portfolio homepage",time:"Today, 10:24 AM"},
     {text:"Task started: Connect Node.js + Express backend",time:"Today, 11:02 AM"},
-    {text:"New task added: BSCS assignment — data structures",time:"Yesterday, 9:15 PM"}
+    {text:"New task added: BSCS assignment — data structures",time:"Yesterday, 9:15 PM"},
+    {text:"Task completed: Add clinic booking project to portfolio",time:"Yesterday, 6:40 PM"},
+    {text:"Task started: Prepare for React interview questions",time:"Yesterday, 4:05 PM"},
+    {text:"Task completed: Design academy course pages",time:"2 days ago, 8:30 PM"},
+    {text:"New task added: Push portfolio code to GitHub",time:"2 days ago, 7:12 PM"}
   ];
   var tSearch = "";
   var COLUMNS = [
@@ -2281,12 +3055,460 @@
     });
   });
 
+
+  /* ---- Category jump cards (restaurant / store) ---- */
+  document.querySelectorAll("[data-r-cat-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      rCat = b.getAttribute("data-r-cat-jump");
+      $("menuFilters").querySelectorAll(".pill").forEach(function(pl){
+        pl.classList.toggle("on", pl.getAttribute("data-cat") === rCat); });
+      renderMenu();
+      showView($("demo-restaurant"), "menu");
+    });
+  });
+  document.querySelectorAll("[data-s-cat-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      sCat = b.getAttribute("data-s-cat-jump");
+      $("storeFilters").querySelectorAll(".pill").forEach(function(pl){
+        pl.classList.toggle("on", pl.getAttribute("data-cat") === sCat); });
+      renderProducts();
+      var tb = $("shopToolbar");
+      if (tb) tb.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  /* ================= CLINIC ================= */
+  var doctors = [
+    {id:"doc1",name:"Dr. Ahmed Raza",cat:"general",dept:"General Medicine",fee:800,color:"#0369a1",rating:4.9,exp:"12 years",time:"9 AM – 2 PM",available:true,popular:true,desc:"MBBS — fever, BP, sugar aur aam bemariyon ka ilaaj."},
+    {id:"doc2",name:"Dr. Sara Malik",cat:"general",dept:"General Medicine",fee:800,color:"#0d9488",rating:4.8,exp:"8 years",time:"3 PM – 9 PM",available:true,desc:"MBBS — khawateen aur family health ki specialist."},
+    {id:"doc3",name:"Dr. Bilal Hussain",cat:"child",dept:"Child Specialist",fee:1000,color:"#0284c7",rating:4.9,exp:"10 years",time:"10 AM – 4 PM",available:true,popular:true,desc:"FCPS Paediatrics — bachon ki sehat aur vaccination."},
+    {id:"doc4",name:"Dr. Hira Shahid",cat:"child",dept:"Child Specialist",fee:1000,color:"#0891b2",rating:4.7,exp:"6 years",time:"4 PM – 9 PM",available:true,desc:"Bachon ke bukhaar, khansi aur growth check-up."},
+    {id:"doc5",name:"Dr. Usman Tariq",cat:"skin",dept:"Skin & Hair",fee:1200,color:"#be185d",rating:4.8,exp:"9 years",time:"11 AM – 5 PM",available:true,popular:true,desc:"Acne, allergy aur hair fall ka jadeed ilaaj."},
+    {id:"doc6",name:"Dr. Mahnoor Fatima",cat:"skin",dept:"Skin & Hair",fee:1200,color:"#9d174d",rating:4.7,exp:"7 years",time:"5 PM – 9 PM",available:false,desc:"Skin glow, pigmentation aur laser consultation."},
+    {id:"doc7",name:"Dr. Ali Hamza",cat:"dental",dept:"Dental Care",fee:600,color:"#7c3aed",rating:4.8,exp:"11 years",time:"9 AM – 3 PM",available:true,desc:"BDS — filling, scaling aur daant dard ka ilaaj."},
+    {id:"doc8",name:"Dr. Zainab Noor",cat:"dental",dept:"Dental Care",fee:600,color:"#6d28d9",rating:4.9,exp:"5 years",time:"3 PM – 9 PM",available:true,popular:true,desc:"BDS — bachon aur baron ki gentle dental care."}
+  ];
+  var appointments = [
+    {id:"APT-301",doctor:"Dr. Ahmed Raza",patient:"Muhammad Ramzan",phone:"0300 5551234",date:"Tomorrow",slot:"10:30 AM",reason:"BP check-up",fee:800,status:"Confirmed"},
+    {id:"APT-302",doctor:"Dr. Bilal Hussain",patient:"Amina Bibi (daughter)",phone:"0333 5559876",date:"Tomorrow",slot:"12:00 PM",reason:"Vaccination",fee:1000,status:"Pending"}
+  ];
+  var docCat = "all", docSearch = "", bkSlot = "10:30 AM";
+  var SLOTS = ["9:30 AM","10:30 AM","11:30 AM","12:30 PM","3:30 PM","4:30 PM","5:30 PM","6:30 PM","7:30 PM"];
+  function doctorCard(d){
+    return '<div class="prod"><div class="thumb" style="background:linear-gradient(135deg,' + d.color + ',' + d.color + 'bb)">' +
+      esc(d.name.replace("Dr. ","").charAt(0)) + '</div><div class="body">' +
+      '<div class="card-top">' + (d.popular ? '<span class="badge badge-amber">Most booked</span>' : '') +
+      (d.available ? '<span class="badge badge-green">Available today</span>' : '<span class="badge badge-red">On leave</span>') + '</div>' +
+      '<h3>' + esc(d.name) + '</h3><p>' + esc(d.desc) + '</p>' +
+      '<div class="spec-row"><span>' + esc(d.dept) + '</span><span>' + d.exp + ' exp</span><span>' + d.time + '</span></div>' +
+      '<div class="rating">★ ' + d.rating + '</div>' +
+      '<div style="margin:8px 0 12px"><span class="price">' + rs(d.fee) + '</span> <span style="color:#8a8aa5;font-weight:700;font-size:.86rem">per visit</span></div>' +
+      '<button class="add" type="button" data-doc-book="' + d.id + '" style="background:#0369a1;width:100%"' +
+      (d.available ? '' : ' disabled style="background:#0369a1;width:100%;opacity:.45"') + '>Book Appointment</button>' +
+      '</div></div>';
+  }
+  function wireDoctorCards(scope){
+    scope.querySelectorAll("[data-doc-book]").forEach(function(b){
+      b.addEventListener("click", function(){
+        $("bkDoctor").value = b.getAttribute("data-doc-book");
+        showView($("demo-clinic"), "book");
+        toast("Doctor select ho gaya — ab date aur time chunein.");
+      });
+    });
+  }
+  function renderDoctors(){
+    var list = doctors.filter(function(d){
+      return (docCat === "all" || d.cat === docCat) &&
+        (d.name + " " + d.dept).toLowerCase().indexOf(docSearch.toLowerCase()) !== -1;
+    });
+    $("doctorGrid").innerHTML = list.length ? list.map(doctorCard).join("")
+      : '<div class="empty-state" style="grid-column:1/-1"><b>Koi doctor nahi mila</b>Try a different search or department.</div>';
+    $("doctorHome").innerHTML = doctors.filter(function(d){ return d.popular; }).map(doctorCard).join("");
+    wireDoctorCards($("doctorGrid")); wireDoctorCards($("doctorHome"));
+    $("bkDoctor").innerHTML = doctors.filter(function(d){ return d.available; }).map(function(d){
+      return '<option value="' + d.id + '">' + esc(d.name) + ' — ' + esc(d.dept) + ' (' + rs(d.fee) + ')</option>';
+    }).join("");
+  }
+  function apptBadge(st){
+    var map = { Confirmed:"badge-green", Pending:"badge-amber", Completed:"badge-violet", Cancelled:"badge-red" };
+    return '<span class="badge ' + (map[st] || "badge-grey") + '">' + st + '</span>';
+  }
+  function renderAppointments(){
+    $("apptList").innerHTML = appointments.length ? appointments.map(function(a){
+      return '<div class="order-card"><div class="order-head"><b>' + a.id + '</b>' + apptBadge(a.status) +
+        '<span class="sp"></span><span class="msg-meta">' + esc(a.date) + ' · ' + esc(a.slot) + '</span></div>' +
+        '<p class="order-items"><b>' + esc(a.doctor) + '</b> — Patient: ' + esc(a.patient) +
+        (a.reason ? '<br />Reason: ' + esc(a.reason) : '') + '<br />Phone: ' + esc(a.phone) + '</p>' +
+        '<div class="sum-row total"><span>Visit fee (pay at clinic)</span><span>' + rs(a.fee) + '</span></div>' +
+        (a.status !== "Cancelled" && a.status !== "Completed"
+          ? '<button class="remove-btn" type="button" data-appt-cancel="' + a.id + '" style="margin-top:12px">Cancel appointment</button>' : '') +
+        '</div>';
+    }).join("") : '<div class="empty-state"><b>No appointments yet</b>Book your first visit from the Book Appointment page.</div>';
+    $("apptList").querySelectorAll("[data-appt-cancel]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-appt-cancel");
+        api("PATCH", "/api/appointments/" + id, { status: "Cancelled" }, function(){
+          appointments.forEach(function(a){ if (a.id === id) a.status = "Cancelled"; });
+          return { success: true, id: id, status: "Cancelled" };
+        }).then(function(){ renderClinic(); toast("Appointment cancel ho gayi."); });
+      });
+    });
+  }
+  function renderClAdmin(){
+    var active = appointments.filter(function(a){ return a.status !== "Cancelled"; });
+    var revenue = active.reduce(function(t,a){ return t + a.fee; }, 0);
+    $("clAdminStats").innerHTML =
+      '<div class="stat-box"><b>' + appointments.length + '</b><span>Total appointments</span></div>' +
+      '<div class="stat-box"><b>' + active.length + '</b><span>Active bookings</span></div>' +
+      '<div class="stat-box"><b>' + rs(revenue) + '</b><span>Expected visit fees</span></div>' +
+      '<div class="stat-box"><b>' + doctors.filter(function(d){ return d.available; }).length + ' / ' + doctors.length + '</b><span>Doctors available</span></div>';
+    $("clAdminAppts").innerHTML = appointments.map(function(a){
+      return '<div class="admin-row"><div><b>' + a.id + ' · ' + esc(a.patient) + '</b><span>' + esc(a.doctor) + ' — ' + esc(a.date) + ', ' + esc(a.slot) + '</span></div>' +
+        '<span>' + rs(a.fee) + '</span>' + apptBadge(a.status) +
+        '<select data-appt-status="' + a.id + '" aria-label="Appointment status">' +
+        ["Pending","Confirmed","Completed","Cancelled"].map(function(st){
+          return '<option' + (st === a.status ? " selected" : "") + '>' + st + '</option>'; }).join("") +
+        '</select></div>';
+    }).join("");
+    $("clAdminAppts").querySelectorAll("[data-appt-status]").forEach(function(sel){
+      sel.addEventListener("change", function(){
+        var id = sel.getAttribute("data-appt-status"), st = sel.value;
+        api("PATCH", "/api/appointments/" + id, { status: st }, function(){
+          appointments.forEach(function(a){ if (a.id === id) a.status = st; });
+          return { success: true, id: id, status: st };
+        }).then(function(){ renderClinic(); toast(id + " → " + st); });
+      });
+    });
+    $("clAdminDoctors").innerHTML = doctors.map(function(d){
+      return '<div class="admin-row"><div><b>' + esc(d.name) + '</b><span>' + esc(d.dept) + ' · ' + d.time + '</span></div>' +
+        '<span>' + rs(d.fee) + '</span><span>' + (d.available ? "Available" : "On leave") + '</span>' +
+        '<label class="switch"><input type="checkbox" data-doc-avail="' + d.id + '"' + (d.available ? " checked" : "") +
+        ' aria-label="Toggle availability" /><i></i></label></div>';
+    }).join("");
+    $("clAdminDoctors").querySelectorAll("[data-doc-avail]").forEach(function(sw){
+      sw.addEventListener("change", function(){
+        var id = sw.getAttribute("data-doc-avail"), val = sw.checked;
+        api("PATCH", "/api/doctors/" + id, { available: val }, function(){
+          doctors.forEach(function(d){ if (d.id === id) d.available = val; });
+          return { success: true, id: id, available: val };
+        }).then(function(){ renderClinic(); });
+      });
+    });
+  }
+  function renderClinic(){ renderDoctors(); renderAppointments(); renderClAdmin(); }
+  wirePills("doctorFilters", "data-cat", function(cat){ docCat = cat; renderDoctors(); });
+  $("doctorSearch").addEventListener("input", function(){ docSearch = this.value; renderDoctors(); });
+  document.querySelectorAll("[data-cl-cat-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      docCat = b.getAttribute("data-cl-cat-jump");
+      $("doctorFilters").querySelectorAll(".pill").forEach(function(pl){
+        pl.classList.toggle("on", pl.getAttribute("data-cat") === docCat); });
+      renderDoctors();
+      showView($("demo-clinic"), "doctors");
+    });
+  });
+  $("slotGrid").innerHTML = SLOTS.map(function(t){
+    return '<button class="slot' + (t === bkSlot ? " on" : "") + '" type="button" data-slot="' + t + '">' + t + '</button>';
+  }).join("");
+  $("slotGrid").addEventListener("click", function(e){
+    var b = e.target.closest("[data-slot]"); if (!b) return;
+    bkSlot = b.getAttribute("data-slot");
+    $("slotGrid").querySelectorAll(".slot").forEach(function(x){
+      x.classList.toggle("on", x.getAttribute("data-slot") === bkSlot); });
+  });
+  (function(){ var d = new Date(); d.setDate(d.getDate() + 1);
+    $("bkDate").value = d.toISOString().slice(0,10);
+    $("bkDate").min = new Date().toISOString().slice(0,10); })();
+  $("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    requireAuth(function(){
+      var doc = doctors.filter(function(d){ return d.id === $("bkDoctor").value; })[0];
+      var appt = { id: "APT-" + (303 + appointments.length), doctor: doc.name,
+        patient: $("bkName").value.trim(), phone: $("bkPhone").value.trim(),
+        date: $("bkDate").value, slot: bkSlot, reason: $("bkReason").value.trim(),
+        fee: doc.fee, status: "Confirmed" };
+      busy($("bkBtn"), api("POST", "/api/appointments",
+        { doctor: appt.doctor, patient: appt.patient, date: appt.date, slot: appt.slot },
+        function(){ appointments.unshift(appt);
+          return { success: true, appointment: { id: appt.id, doctor: appt.doctor, slot: appt.slot, status: "Confirmed" } }; }, 201),
+        "Booking…").then(function(){
+          renderClinic();
+          showView($("demo-clinic"), "appointments");
+          toast("Appointment confirm ho gayi! " + appt.doctor + " — " + appt.date + ", " + appt.slot);
+        });
+    });
+  });
+
+  /* ================= PROPERTY ================= */
+  var properties = [
+    {id:"pr1",title:"5 Marla House, Model Town",cat:"house",area:"Model Town, Multan",price:12500000,color:"#92400e",rating:4.8,available:true,featured:true,specs:["5 Marla","3 Bed","2 Bath"],desc:"Double storey, near park and bazaar. Registry clear."},
+    {id:"pr2",title:"10 Marla House, Cantt",cat:"house",area:"Cantt, Multan",price:28500000,color:"#78350f",rating:4.9,available:true,featured:true,specs:["10 Marla","5 Bed","4 Bath"],desc:"Luxury house with lawn, servant quarter and garage."},
+    {id:"pr3",title:"3 Marla House, College Road",cat:"house",area:"College Road, Muzaffargarh",price:5800000,color:"#b45309",rating:4.5,available:true,specs:["3 Marla","2 Bed","1 Bath"],desc:"Chhoti family ke liye behtareen, school qareeb."},
+    {id:"pr4",title:"5 Marla Plot, DHA Phase 1",cat:"plot",area:"DHA, Multan",price:7500000,color:"#0f766e",rating:4.7,available:true,featured:true,specs:["5 Marla","Corner","Balloted"],desc:"Corner plot, main boulevard se do minute."},
+    {id:"pr5",title:"10 Marla Plot, University Road",cat:"plot",area:"University Road, Multan",price:11000000,color:"#115e59",rating:4.6,available:true,specs:["10 Marla","40 ft road"],desc:"Investment ke liye acha mauqa, qeemat barh rahi hai."},
+    {id:"pr6",title:"2 Bed Flat, Gulgasht",cat:"flat",area:"Gulgasht Colony, Multan",price:6500000,color:"#0369a1",rating:4.6,available:true,specs:["2 Bed","2 Bath","Lift"],desc:"Second floor flat, lift aur parking ke saath."},
+    {id:"pr7",title:"1 Bed Flat, College Road",cat:"flat",area:"College Road, Muzaffargarh",price:3200000,color:"#0284c7",rating:4.4,available:true,specs:["1 Bed","1 Bath"],desc:"Students aur chhoti family ke liye munasib."},
+    {id:"pr8",title:"Shop, Main Bazaar",cat:"commercial",area:"Main Bazaar, Muzaffargarh",price:9000000,color:"#991b1b",rating:4.8,available:true,specs:["12x30 ft","Ground floor"],desc:"Bazaar ke beech dukaan — roz ki bheed, pakka karobar."},
+    {id:"pr9",title:"Commercial Plot, Multan Road",cat:"commercial",area:"Multan Road, Muzaffargarh",price:15000000,color:"#7f1d1d",rating:4.5,available:false,specs:["8 Marla","Main road"],desc:"Showroom ya plaza ke liye main road par plot."}
+  ];
+  var favourites = {}, propCat = "all", propSearch = "", propSort = "featured";
+  var pMessages = [
+    {name:"Imran Shahid",email:"imran@example.com",subject:"Model Town house visit",message:"Assalamualaikum, 5 marla house ka visit Saturday ko ho sakta hai? Mera number 0300 1112233 hai.",time:"Today, 10:05 AM"}
+  ];
+  function lakh(n){
+    if (n >= 10000000) return "Rs " + (n/10000000).toFixed(2).replace(/\.?0+$/,"") + " Crore";
+    return "Rs " + Math.round(n/100000) + " Lakh";
+  }
+  function propCard(x){
+    var fav = !!favourites[x.id];
+    return '<div class="prod"><div class="thumb" style="background:linear-gradient(135deg,' + x.color + ',' + x.color + 'bb)">' +
+      esc(x.title.charAt(0)) + '</div><div class="body">' +
+      '<div class="card-top">' + (x.featured ? '<span class="badge badge-amber">Featured</span>' : '') +
+      (x.available ? '<span class="badge badge-green">Available</span>' : '<span class="badge badge-red">Sold</span>') + '</div>' +
+      '<h3>' + esc(x.title) + '</h3><p>' + esc(x.desc) + '</p>' +
+      '<div class="spec-row">' + x.specs.map(function(sp){ return '<span>' + esc(sp) + '</span>'; }).join("") +
+      '<span>' + esc(x.area) + '</span></div>' +
+      '<div class="rating">★ ' + x.rating + '</div>' +
+      '<div style="margin:8px 0 12px"><span class="price">' + lakh(x.price) + '</span></div>' +
+      '<div class="row" style="gap:8px"><button class="fav-btn' + (fav ? " on" : "") + '" type="button" data-prop-fav="' + x.id + '">' +
+      (fav ? "♥ Saved" : "♡ Save") + '</button>' +
+      '<button class="add" type="button" data-prop-enquire="' + x.id + '" style="background:#92400e;flex:1">Enquire</button></div>' +
+      '</div></div>';
+  }
+  function wirePropCards(scope){
+    scope.querySelectorAll("[data-prop-fav]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-prop-fav");
+        var nowFav = !favourites[id];
+        api(nowFav ? "POST" : "DELETE", "/api/favourites" + (nowFav ? "" : "/" + id),
+          nowFav ? { propertyId: id } : null,
+          function(){ if (nowFav) favourites[id] = true; else delete favourites[id];
+            return { success: true, propertyId: id, favourite: nowFav }; })
+        .then(function(){ renderProperty();
+          toast(nowFav ? "Favourites mein save ho gaya." : "Favourites se hata diya."); });
+      });
+    });
+    scope.querySelectorAll("[data-prop-enquire]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var x = properties.filter(function(y){ return y.id === b.getAttribute("data-prop-enquire"); })[0];
+        $("pcSubject").value = "Enquiry: " + x.title + " (" + lakh(x.price) + ")";
+        showView($("demo-property"), "contact");
+        toast("Subject bhar diya hai — bas apna number likh kar bhej dein.");
+      });
+    });
+  }
+  function renderProperties(){
+    var list = properties.filter(function(x){
+      return (propCat === "all" || x.cat === propCat) &&
+        (x.title + " " + x.area).toLowerCase().indexOf(propSearch.toLowerCase()) !== -1;
+    });
+    if (propSort === "low") list.sort(function(a,b){ return a.price - b.price; });
+    if (propSort === "high") list.sort(function(a,b){ return b.price - a.price; });
+    $("propGrid").innerHTML = list.length ? list.map(propCard).join("")
+      : '<div class="empty-state" style="grid-column:1/-1"><b>Koi property nahi mili</b>Try a different area or type.</div>';
+    $("propHome").innerHTML = properties.filter(function(x){ return x.featured; }).map(propCard).join("");
+    var favs = properties.filter(function(x){ return favourites[x.id]; });
+    $("favCount").textContent = favs.length;
+    $("favGrid").innerHTML = favs.length
+      ? '<div class="prod-grid cols3">' + favs.map(propCard).join("") + '</div>'
+      : '<div class="empty-state"><b>No favourites yet</b>Listings par ♡ Save dabayein — pasandida properties yahan aa jayengi.</div>';
+    wirePropCards($("propGrid")); wirePropCards($("propHome")); wirePropCards($("favGrid"));
+  }
+  function renderPAdmin(){
+    var avail = properties.filter(function(x){ return x.available; });
+    var total = avail.reduce(function(t,x){ return t + x.price; }, 0);
+    $("pAdminStats").innerHTML =
+      '<div class="stat-box"><b>' + properties.length + '</b><span>Total listings</span></div>' +
+      '<div class="stat-box"><b>' + avail.length + '</b><span>Available now</span></div>' +
+      '<div class="stat-box"><b>' + lakh(total) + '</b><span>Portfolio value</span></div>' +
+      '<div class="stat-box"><b>' + pMessages.length + '</b><span>Enquiries received</span></div>';
+    $("pAdminListings").innerHTML = properties.map(function(x){
+      return '<div class="admin-row"><div><b>' + esc(x.title) + '</b><span>' + esc(x.area) + '</span></div>' +
+        '<span>' + lakh(x.price) + '</span><span>' + (x.available ? "Available" : "Sold") + '</span>' +
+        '<label class="switch"><input type="checkbox" data-prop-avail="' + x.id + '"' + (x.available ? " checked" : "") +
+        ' aria-label="Toggle availability" /><i></i></label></div>';
+    }).join("");
+    $("pAdminListings").querySelectorAll("[data-prop-avail]").forEach(function(sw){
+      sw.addEventListener("change", function(){
+        var id = sw.getAttribute("data-prop-avail"), val = sw.checked;
+        api("PATCH", "/api/properties/" + id, { available: val }, function(){
+          properties.forEach(function(x){ if (x.id === id) x.available = val; });
+          return { success: true, id: id, available: val };
+        }).then(function(){ renderProperty(); });
+      });
+    });
+    $("pAdminMsgs").innerHTML = pMessages.length ? pMessages.map(msgCardHtml).join("")
+      : '<div class="empty-state"><b>No enquiries yet</b>Enquiries from the Sell / Enquire page land here.</div>';
+  }
+  function renderProperty(){ renderProperties(); renderPAdmin(); }
+  wirePills("propFilters", "data-cat", function(cat){ propCat = cat; renderProperties(); });
+  $("propSearch").addEventListener("input", function(){ propSearch = this.value; renderProperties(); });
+  $("propSort").addEventListener("change", function(){ propSort = this.value; renderProperties(); });
+  $("addListingForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var x = { id: "pr" + Date.now(), title: $("nlTitle").value.trim(), cat: $("nlCat").value,
+      area: $("nlArea").value.trim(), price: Number($("nlPrice").value), color: "#92400e",
+      rating: 4.5, available: true, specs: ["New listing"],
+      desc: $("nlDesc").value.trim() || "New listing at GharBazaar." };
+    var btn = this.querySelector("button[type=submit]");
+    busy(btn, api("POST", "/api/properties", { title: x.title, price: x.price, area: x.area },
+      function(){ properties.unshift(x);
+        return { success: true, listing: { id: x.id, title: x.title, price: x.price } }; }, 201),
+      "Publishing…").then(function(){
+        e.target.reset(); renderProperty();
+        showView($("demo-property"), "listings");
+        toast("Listing publish ho gayi: " + x.title);
+      });
+  });
+  handleContactForm("pContactForm", "pc", pMessages, renderPAdmin, "GharBazaar Properties");
+
+  /* ================= ACADEMY ================= */
+  var courses = [
+    {id:"c1",title:"React — Zero to Hero",cat:"web",price:7999,color:"#7c3aed",rating:4.9,lessons:42,students:320,level:"Beginner",popular:true,desc:"Components, hooks, projects — pehli website se job-ready tak."},
+    {id:"c2",title:"Node.js + Express Backend",cat:"web",price:8999,color:"#15803d",rating:4.8,lessons:38,students:210,level:"Intermediate",popular:true,desc:"REST APIs, login, database — full backend banana seekhein."},
+    {id:"c3",title:"HTML, CSS & Tailwind",cat:"web",price:4999,color:"#0369a1",rating:4.7,lessons:30,students:540,level:"Beginner",desc:"Responsive websites design karna, bilkul shuru se."},
+    {id:"c4",title:"Graphic Design with Photoshop",cat:"design",price:5999,color:"#be185d",rating:4.7,lessons:34,students:260,level:"Beginner",popular:true,desc:"Posters, thumbnails aur social media designs."},
+    {id:"c5",title:"Canva for Business",cat:"design",price:2999,color:"#9d174d",rating:4.5,lessons:18,students:430,level:"Beginner",desc:"Apni shop ke liye posts aur banners khud banayein."},
+    {id:"c6",title:"MS Excel Complete",cat:"office",price:3999,color:"#0f766e",rating:4.8,lessons:28,students:610,level:"Beginner",desc:"Formulas, sheets aur reports — daftar ki zaroorat."},
+    {id:"c7",title:"MS Word + Fast Typing",cat:"office",price:2999,color:"#0284c7",rating:4.6,lessons:22,students:380,level:"Beginner",desc:"Documents, CV aur 40+ wpm typing speed."},
+    {id:"c8",title:"Spoken English — Daily Life",cat:"english",price:4499,color:"#b45309",rating:4.7,lessons:36,students:720,level:"Beginner",desc:"Roz marra English bolna confidence ke saath."},
+    {id:"c9",title:"English for Interviews",cat:"english",price:3499,color:"#92400e",rating:4.6,lessons:16,students:190,level:"Intermediate",desc:"Interview sawalon ke jawab aur presentation skills."}
+  ];
+  var enrolments = { c1: 14, c6: 28 };
+  var courseCat = "all", courseSearch = "";
+  var aMessages = [
+    {name:"Zainab Tariq",email:"zainab@example.com",subject:"React course ki fees?",message:"Assalamualaikum, kya React course ki fees qiston mein de sakti hoon?",time:"Today, 9:20 AM"}
+  ];
+  function courseCard(c){
+    var done = enrolments[c.id];
+    var enrolled = done !== undefined;
+    return '<div class="prod"><div class="thumb" style="background:linear-gradient(135deg,' + c.color + ',' + c.color + 'bb)">' +
+      esc(c.title.charAt(0)) + '</div><div class="body">' +
+      '<div class="card-top">' + (c.popular ? '<span class="badge badge-amber">Popular</span>' : '') +
+      '<span class="badge badge-grey">' + c.level + '</span>' +
+      (enrolled ? '<span class="badge badge-green">Enrolled</span>' : '') + '</div>' +
+      '<h3>' + esc(c.title) + '</h3><p>' + esc(c.desc) + '</p>' +
+      '<div class="spec-row"><span>' + c.lessons + ' lessons</span><span>' + c.students + ' students</span><span>Certificate</span></div>' +
+      '<div class="rating">★ ' + c.rating + '</div>' +
+      '<div style="margin:8px 0 12px"><span class="price">' + rs(c.price) + '</span></div>' +
+      '<button class="add" type="button" data-course-enrol="' + c.id + '" style="background:#9d174d;width:100%">' +
+      (enrolled ? "Continue Learning →" : "Enrol Now") + '</button>' +
+      '</div></div>';
+  }
+  function wireCourseCards(scope){
+    scope.querySelectorAll("[data-course-enrol]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-course-enrol");
+        if (enrolments[id] !== undefined){ showView($("demo-academy"), "learning"); return; }
+        requireAuth(function(){
+          var c = courses.filter(function(x){ return x.id === id; })[0];
+          api("POST", "/api/enrollments", { courseId: id, course: c.title }, function(){
+            enrolments[id] = 0; c.students++;
+            return { success: true, enrolment: { course: c.title, lessonsDone: 0, totalLessons: c.lessons } };
+          }, 201).then(function(){
+            renderAcademy();
+            showView($("demo-academy"), "learning");
+            toast("Enrol ho gaye! " + c.title + " — pehla lesson shuru karein.");
+          });
+        });
+      });
+    });
+  }
+  function renderCourses(){
+    var list = courses.filter(function(c){
+      return (courseCat === "all" || c.cat === courseCat) &&
+        c.title.toLowerCase().indexOf(courseSearch.toLowerCase()) !== -1;
+    });
+    $("courseGrid").innerHTML = list.length ? list.map(courseCard).join("")
+      : '<div class="empty-state" style="grid-column:1/-1"><b>Koi course nahi mila</b>Try a different search or category.</div>';
+    $("courseHome").innerHTML = courses.filter(function(c){ return c.popular; }).map(courseCard).join("");
+    wireCourseCards($("courseGrid")); wireCourseCards($("courseHome"));
+  }
+  function renderLearning(){
+    var mine = courses.filter(function(c){ return enrolments[c.id] !== undefined; });
+    $("learningList").innerHTML = mine.length ? mine.map(function(c){
+      var done = enrolments[c.id], pct = Math.round(done / c.lessons * 100);
+      return '<div class="order-card"><div class="order-head"><b>' + esc(c.title) + '</b>' +
+        (pct === 100 ? '<span class="badge badge-green">Completed — certificate ready</span>'
+                     : '<span class="badge badge-violet">In progress</span>') +
+        '<span class="sp"></span><span class="msg-meta">' + done + ' / ' + c.lessons + ' lessons</span></div>' +
+        '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+        '<p class="order-items" style="margin-top:12px">' + pct + '% complete' +
+        (pct < 100 ? ' — agla lesson: Lesson ' + (done + 1) : ' — mubarak ho!') + '</p>' +
+        '<button class="lesson-btn" type="button" data-lesson-done="' + c.id + '"' + (pct === 100 ? " disabled" : "") + '>' +
+        (pct === 100 ? "Course Complete ✓" : "Mark Lesson " + (done + 1) + " Complete") + '</button></div>';
+    }).join("") : '<div class="empty-state"><b>No courses yet</b>Courses page se enrol karein — progress yahan nazar aayegi.</div>';
+    $("learningList").querySelectorAll("[data-lesson-done]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var id = b.getAttribute("data-lesson-done");
+        var c = courses.filter(function(x){ return x.id === id; })[0];
+        api("PATCH", "/api/enrollments/" + id, { lessonsDone: enrolments[id] + 1 }, function(){
+          enrolments[id] = Math.min(enrolments[id] + 1, c.lessons);
+          return { success: true, course: c.title, lessonsDone: enrolments[id], totalLessons: c.lessons };
+        }).then(function(){
+          renderAcademy();
+          toast(enrolments[id] === c.lessons
+            ? "Course complete! Certificate tayyar hai."
+            : "Lesson complete — " + enrolments[id] + " / " + c.lessons + " ho gaye.");
+        });
+      });
+    });
+  }
+  function renderAAdmin(){
+    var totalStudents = courses.reduce(function(t,c){ return t + c.students; }, 0);
+    var revenue = courses.reduce(function(t,c){ return t + c.students * c.price; }, 0);
+    $("aAdminStats").innerHTML =
+      '<div class="stat-box"><b>' + courses.length + '</b><span>Courses live</span></div>' +
+      '<div class="stat-box"><b>' + totalStudents.toLocaleString("en-PK") + '</b><span>Total students</span></div>' +
+      '<div class="stat-box"><b>' + lakh(revenue) + '</b><span>Course revenue</span></div>' +
+      '<div class="stat-box"><b>' + aMessages.length + '</b><span>Messages received</span></div>';
+    $("aAdminCourses").innerHTML = courses.map(function(c){
+      return '<div class="admin-row"><div><b>' + esc(c.title) + '</b><span>' + c.lessons + ' lessons · ' + c.level + '</span></div>' +
+        '<span>' + rs(c.price) + '</span><span>' + c.students + ' students</span>' +
+        '<span class="badge badge-green">Live</span></div>';
+    }).join("");
+    $("aAdminMsgs").innerHTML = aMessages.length ? aMessages.map(msgCardHtml).join("")
+      : '<div class="empty-state"><b>No messages yet</b>Messages from the Contact page land here.</div>';
+  }
+  function renderAcademy(){ renderCourses(); renderLearning(); renderAAdmin(); }
+  wirePills("courseFilters", "data-cat", function(cat){ courseCat = cat; renderCourses(); });
+  $("courseSearch").addEventListener("input", function(){ courseSearch = this.value; renderCourses(); });
+  document.querySelectorAll("[data-a-cat-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      courseCat = b.getAttribute("data-a-cat-jump");
+      $("courseFilters").querySelectorAll(".pill").forEach(function(pl){
+        pl.classList.toggle("on", pl.getAttribute("data-cat") === courseCat); });
+      renderCourses();
+      showView($("demo-academy"), "courses");
+    });
+  });
+  $("addCourseForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var c = { id: "c" + Date.now(), title: $("ncTitle").value.trim(), cat: $("ncCat").value,
+      price: Number($("ncPrice").value), color: "#9d174d", rating: 4.5,
+      lessons: Number($("ncLessons").value), students: 0, level: "Beginner",
+      desc: $("ncDesc").value.trim() || "New course at Ilm Academy." };
+    var btn = this.querySelector("button[type=submit]");
+    busy(btn, api("POST", "/api/courses", { title: c.title, price: c.price, lessons: c.lessons },
+      function(){ courses.unshift(c);
+        return { success: true, course: { id: c.id, title: c.title, lessons: c.lessons } }; }, 201),
+      "Publishing…").then(function(){
+        e.target.reset(); renderAcademy();
+        showView($("demo-academy"), "courses");
+        toast("Course publish ho gaya: " + c.title);
+      });
+  });
+  handleContactForm("aContactForm", "ac", aMessages, renderAAdmin, "Ilm Academy");
+
   /* ================= INIT ================= */
   renderAuthSlots();
   renderRestaurant();
   renderStore();
   renderTasks();
   renderActivity();
+  renderClinic();
+  renderProperty();
+  renderAcademy();
 })();
 </script>
 
@@ -2300,10 +3522,18 @@
   bar.id = "scrollProgress"; bar.setAttribute("aria-hidden", "true");
   document.body.appendChild(bar);
   var nav = document.querySelector(".nav"), ticking = false;
+  var heroCopy = document.querySelector(".hero-grid > div:first-child");
+  var heroPhoto = document.getElementById("photoCard");
   function onScroll(){
+    var y = window.scrollY;
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
-    if (nav) nav.classList.toggle("scrolled", window.scrollY > 8);
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.min(y / max, 1) : 0) + ")";
+    if (nav) nav.classList.toggle("scrolled", y > 8);
+    /* Hero parallax: scroll par photo aur text alag raftaar se hilte hain */
+    if (!reduced && y < window.innerHeight * 1.2){
+      if (heroPhoto) heroPhoto.style.transform = "translateY(" + (y * 0.14).toFixed(1) + "px)";
+      if (heroCopy) heroCopy.style.transform = "translateY(" + (y * 0.055).toFixed(1) + "px)";
+    }
     ticking = false;
   }
   window.addEventListener("scroll", function(){
@@ -2311,9 +3541,11 @@
   }, {passive:true});
   onScroll();
 
-  /* Scroll reveal with stagger */
+  /* Scroll reveal with stagger — repeatable:
+     element screen par aaye to animation chalti hai, screen se bahar
+     jaye to reset ho jati hai, taake upar/neeche scroll par phir dikhe. */
   var groups = [
-    [".sec-head", ""],
+    [".sec-head", "rv-left"],
     [".skill-card", "rv-scale"],
     [".proj", "rv-scale"],
     [".about-grid > div:first-child", "rv-left"],
@@ -2321,7 +3553,10 @@
     [".fact-list li", "rv-left"],
     [".profile-item", "rv-scale"],
     [".svc", "rv-scale"],
+    [".exp-card", "rv-left"],
     [".contact-card", "rv-scale"],
+    [".contact-row", "rv-left"],
+    [".msg-form", "rv-right"],
     ["footer .wrap", ""]
   ];
   var targets = [];
@@ -2329,35 +3564,55 @@
     var els = document.querySelectorAll(g[0]);
     for (var i = 0; i < els.length; i++){
       els[i].classList.add("reveal");
-      if (g[1]) els[i].classList.add(g[1]);
-      els[i].style.setProperty("--d", (Math.min(i, 5) * 0.09) + "s");
+      if (g[1]){ els[i].classList.add(g[1]); els[i].dataset.rv = g[1]; }
+      els[i].style.setProperty("--d", (Math.min(i, 5) * 0.11) + "s");
       targets.push(els[i]);
     }
   });
   var timeline = document.querySelector(".timeline");
   if (reduced || !("IntersectionObserver" in window)){
-    targets.forEach(function(el){ el.classList.add("in"); });
+    targets.forEach(function(el){ el.classList.add("in", "seen"); });
     if (timeline) timeline.classList.add("line-in");
   } else {
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if (en.isIntersecting){
-          var el = en.target;
-          el.classList.add("in"); io.unobserve(el);
-          var delay = parseFloat(el.style.getPropertyValue("--d")) || 0;
-          setTimeout(function(){
-            el.classList.remove("reveal", "rv-left", "rv-right", "rv-scale");
-          }, 850 + delay * 1000);
+        var el = en.target;
+        var vh = window.innerHeight || 800;
+        var r = en.boundingClientRect;
+        var entered = en.isIntersecting && (en.intersectionRatio >= 0.12 || (r.top < vh * 0.88 && r.bottom > vh * 0.12));
+        if (entered && !el.classList.contains("in")){
+          el.style.transitionDelay = "";
+          el.classList.add("reveal");
+          if (el.dataset.rv) el.classList.add(el.dataset.rv);
+          /* pehle hidden state paint ho, phir animate kar ke andar lao */
+          requestAnimationFrame(function(){
+            requestAnimationFrame(function(){
+              el.classList.add("in", "seen");
+              var delay = parseFloat(el.style.getPropertyValue("--d")) || 0;
+              clearTimeout(el._rvT);
+              el._rvT = setTimeout(function(){
+                /* animation ke baad reveal hata do taake hover lift/tilt chale */
+                if (el.classList.contains("in")) el.classList.remove("reveal", "rv-left", "rv-right", "rv-scale");
+              }, 1000 + delay * 1000);
+            });
+          });
+        } else if (!en.isIntersecting && el.classList.contains("in")){
+          /* screen se poora bahar: reset, agli dafa scroll par phir animation */
+          clearTimeout(el._rvT);
+          el.style.transitionDelay = "0s";
+          el.classList.remove("in", "seen");
+          el.classList.add("reveal");
+          if (el.dataset.rv) el.classList.add(el.dataset.rv);
         }
       });
-    }, {threshold: 0.14, rootMargin: "0px 0px -6% 0px"});
+    }, {threshold: [0, 0.12, 0.3]});
     targets.forEach(function(el){ io.observe(el); });
     if (timeline){
       var tio = new IntersectionObserver(function(entries){
         entries.forEach(function(en){
-          if (en.isIntersecting){ timeline.classList.add("line-in"); tio.disconnect(); }
+          timeline.classList.toggle("line-in", en.isIntersecting);
         });
-      }, {threshold: 0.2});
+      }, {threshold: 0.15});
       tio.observe(timeline);
     }
   }
