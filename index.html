@@ -863,6 +863,26 @@
   .wish-row button.on{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
   @media (max-width:900px){.prod-grid.cols3{grid-template-columns:1fr 1fr}}
   @media (max-width:500px){.prod-grid.cols3{grid-template-columns:1fr}}
+
+  /* ================= COMPACT PROJECT CARDS =================
+     Cards chhotay: sirf naam, short description, tech tags aur buttons.
+     Poori detail (features, pages, backend) demo kholne par milti hai. */
+  .proj-grid{gap:16px}
+  .proj{border-radius:18px}
+  .proj-body{padding:18px}
+  .proj-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .proj-icon{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;
+    color:#fff;font-family:"Sora",sans-serif;font-weight:800;font-size:1rem;letter-spacing:.01em;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .proj:hover .proj-icon{transform:rotate(-6deg) scale(1.08)}
+  .proj-body h3{font-size:1.05rem;line-height:1.3;margin:0}
+  .proj-body p{font-size:.92rem;line-height:1.55;margin:0 0 14px;flex:1}
+  .proj .tags{gap:6px;margin-bottom:16px}
+  .proj .tag{font-size:.78rem;padding:4px 10px}
+  .proj-actions{gap:8px;margin-top:auto}
+  .proj-actions .btn{padding:10px 12px;font-size:.92rem;border-radius:11px;white-space:nowrap}
+  @media (max-width:960px){ .proj-grid{grid-template-columns:1fr 1fr;max-width:none} }
+  @media (max-width:620px){ .proj-grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -972,26 +992,15 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Featured <span>Projects</span></h2>
-        <p><b>First, my 4 real live websites</b> — FashionStore, Diligent Technology, Laube Titanium and Zonre Health — each with a <b>Live Website</b> link to the actual site, plus a completed <b>Backend Demo</b> showing the Node.js + Express setup behind it: login, data, orders / quotes / bookings, owner admin dashboard and a live API Console. Then six complete, multi-page full-stack websites — not small samples. The restaurant, store, clinic, property and academy sites each have a home page, catalogue, login, checkout or booking flow, customer area and owner admin dashboard — and TaskFlow is a full task-board app with projects, priorities and an activity log. Press <b>Live Demo</b>, scroll through the whole site and use it like a real customer, then open the <b>API Console</b> inside to watch the Node.js + Express backend work live.</p>
+        <p>4 real live websites with backend demos, plus 6 complete full-stack projects. Open any project to see its login, admin dashboard and API working live.</p>
       </div>
       <div class="proj-grid">
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/FashionStore</span></div>
-            <div class="preview pv-fashion">
-              <h4>FashionStore</h4>
-              <p>New-season fashion for men &amp; women — shop the collection online.</p>
-              <div class="mini-row"><span class="mini">Women</span><span class="mini">Men</span><span class="mini">Sale up to 50%</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <span class="real-badge"><i></i>Real Live Website</span>
-            <h3>FashionStore — E-Commerce Website</h3>
-            <p>A complete fashion e-commerce website: product catalogue with filtering, cart, checkout, wishlist, product compare and a fashion blog — now completed with a full backend setup (login, orders, admin &amp; API) in the demo.</p>
-            <ul class="proj-feats"><li>Catalogue with category filtering &amp; search</li><li>Cart, checkout &amp; order tracking</li><li>Wishlist &amp; product compare</li><li>Blog + owner admin dashboard</li></ul>
-            <div class="proj-meta"><span>E-Commerce</span><span>Cart + Wishlist</span><span>Login + Admin</span></div>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Swiper</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-top"><span class="proj-icon pv-fashion" aria-hidden="true">F</span><h3>FashionStore — E-Commerce Website</h3></div>
+            <p>Fashion e-commerce with catalogue, cart, checkout, wishlist and an admin backend.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js + Express</span></div>
             <div class="proj-actions">
               <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/FashionStore/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
               <button class="btn btn-ghost" data-demo="fashion" type="button">▶ Backend Demo</button>
@@ -1000,21 +1009,10 @@
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/diligentechnology</span></div>
-            <div class="preview pv-diligent">
-              <h4>Diligent Technology</h4>
-              <p>Corporate IT solutions &amp; services for growing businesses.</p>
-              <div class="mini-row"><span class="mini">IT Services</span><span class="mini">Industries</span><span class="mini">Get a Quote</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <span class="real-badge"><i></i>Real Live Website</span>
-            <h3>Diligent Technology — Corporate Website</h3>
-            <p>A corporate technology website presenting services, industries served and client testimonials, with a quote-request flow — completed with a backend setup so quote requests land in an admin inbox through the API.</p>
-            <ul class="proj-feats"><li>Services &amp; industries showcase</li><li>Client testimonials slider</li><li>Request-a-quote form with login</li><li>Admin inbox for quote requests</li></ul>
-            <div class="proj-meta"><span>Corporate</span><span>Quote System</span><span>Login + Admin</span></div>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Swiper</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-top"><span class="proj-icon pv-diligent" aria-hidden="true">DT</span><h3>Diligent Technology — Corporate Website</h3></div>
+            <p>Corporate IT website with services, testimonials and a quote-request system.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js + Express</span></div>
             <div class="proj-actions">
               <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/diligentechnology/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
               <button class="btn btn-ghost" data-demo="diligent" type="button">▶ Backend Demo</button>
@@ -1023,21 +1021,10 @@
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/Staginglaube</span></div>
-            <div class="preview pv-laube">
-              <h4>Laube Titanium</h4>
-              <p>Industrial titanium products, engineered to specification.</p>
-              <div class="mini-row"><span class="mini">Titanium Grades</span><span class="mini">Specifications</span><span class="mini">Global Markets</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <span class="real-badge"><i></i>Real Live Website</span>
-            <h3>Laube Titanium — Industrial Website</h3>
-            <p>An industrial B2B website for titanium products: full catalogue with technical specifications, markets served and quality standards — completed with a backend RFQ (request-for-quote) system and admin panel.</p>
-            <ul class="proj-feats"><li>Titanium product catalogue with specs</li><li>Markets &amp; quality / certification sections</li><li>RFQ enquiry flow with login</li><li>Admin panel for enquiries &amp; products</li></ul>
-            <div class="proj-meta"><span>Industrial B2B</span><span>Catalogue + Specs</span><span>RFQ + Admin</span></div>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-top"><span class="proj-icon pv-laube" aria-hidden="true">LT</span><h3>Laube Titanium — Industrial Website</h3></div>
+            <p>Industrial titanium catalogue with specifications and an RFQ enquiry backend.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
             <div class="proj-actions">
               <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/Staginglaube/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
               <button class="btn btn-ghost" data-demo="laube" type="button">▶ Backend Demo</button>
@@ -1046,21 +1033,10 @@
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/Zoner</span></div>
-            <div class="preview pv-zonre">
-              <h4>Zonre Health</h4>
-              <p>Quality healthcare — book your doctor appointment online.</p>
-              <div class="mini-row"><span class="mini">Doctors</span><span class="mini">Appointments</span><span class="mini">Health Blog</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <span class="real-badge"><i></i>Real Live Website</span>
-            <h3>Zonre Health — Healthcare Website</h3>
-            <p>A healthcare website with doctor profiles, medical services and a health blog — completed with online appointment booking, a patient area and a reception admin dashboard powered by the backend API.</p>
-            <ul class="proj-feats"><li>Doctor profiles &amp; medical services</li><li>Online appointment booking with time slots</li><li>Patient area: track or cancel visits</li><li>Reception admin dashboard</li></ul>
-            <div class="proj-meta"><span>Healthcare</span><span>Booking System</span><span>Login + Admin</span></div>
-            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-top"><span class="proj-icon pv-zonre" aria-hidden="true">ZH</span><h3>Zonre Health — Healthcare Website</h3></div>
+            <p>Healthcare website with doctor profiles and online appointment booking.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
             <div class="proj-actions">
               <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/Zoner/zoner.html" target="_blank" rel="noopener">🌐 Live Website</a>
               <button class="btn btn-ghost" data-demo="zonre" type="button">▶ Backend Demo</button>
@@ -1069,116 +1045,68 @@
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">zaiqa-restaurant</span></div>
-            <div class="preview pv-restaurant">
-              <h4>Zaiqa Restaurant</h4>
-              <p>Desi flavours, served fresh — biryani, BBQ &amp; fast food.</p>
-              <div class="mini-row"><span class="mini">Chicken Biryani · Rs 350</span><span class="mini">Seekh Kebab · Rs 450</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>Zaiqa — Restaurant Website</h3>
-            <p>A complete restaurant system: menu with search, cart, checkout, login, live order tracking, contact messages and an owner admin dashboard — all powered by a demo Express API.</p>
-            <ul class="proj-feats"><li>18-dish menu with search &amp; category filters</li><li>Cart, checkout &amp; cash on delivery</li><li>Live order tracking, step by step</li><li>Owner dashboard: orders, revenue, menu &amp; inbox</li></ul>
-            <div class="proj-meta"><span>6 pages</span><span>18 dishes</span><span>Login + Admin</span></div>
+            <div class="proj-top"><span class="proj-icon pv-restaurant" aria-hidden="true">Z</span><h3>Zaiqa — Restaurant Website</h3></div>
+            <p>Restaurant site with menu, cart, checkout, order tracking and owner dashboard.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Admin Dashboard</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="restaurant">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="restaurant">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">bazaar-store</span></div>
-            <div class="preview pv-store">
-              <h4>Bazaar<span style="color:#5eead4">Store</span></h4>
-              <p>Everyday products, honest prices, delivered to your door.</p>
-              <div class="mini-row"><span class="mini">Electronics</span><span class="mini">Fashion</span><span class="mini">Home</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>BazaarStore — E-Commerce Shop</h3>
-            <p>A complete online store: search &amp; filters, product pages, cart, checkout, order tracking, stock that updates when you buy, and an admin panel to manage everything.</p>
-            <ul class="proj-feats"><li>16 products with search, filters &amp; sorting</li><li>Product detail pages, cart &amp; checkout</li><li>Stock that drops when customers buy</li><li>Admin panel: sales, inventory &amp; add products</li></ul>
-            <div class="proj-meta"><span>5 pages</span><span>16 products</span><span>Login + Admin</span></div>
+            <div class="proj-top"><span class="proj-icon pv-store" aria-hidden="true">B</span><h3>BazaarStore — E-Commerce Shop</h3></div>
+            <p>Online store with product search, cart, checkout, stock and admin panel.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Inventory</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="store">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="store">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">taskflow-app</span></div>
-            <div class="preview pv-tasks">
-              <h4>TaskFlow</h4>
-              <p>Plan your day. Finish one task at a time.</p>
-              <div class="mini-row"><span class="mini">✓ Design homepage</span><span class="mini">○ Deploy backend</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>TaskFlow — Task Manager App</h3>
-            <p>A productivity web app with login, a drag-free board (To Do → In Progress → Done), priorities, projects, progress stats and an activity log — every change saved via the API.</p>
-            <ul class="proj-feats"><li>To Do → In Progress → Done board</li><li>Projects, priorities &amp; task search</li><li>Progress stats that update live</li><li>Full activity log from the backend</li></ul>
-            <div class="proj-meta"><span>Board + Activity</span><span>12 tasks</span><span>Full CRUD</span></div>
+            <div class="proj-top"><span class="proj-icon pv-tasks" aria-hidden="true">T</span><h3>TaskFlow — Task Manager App</h3></div>
+            <p>Task board with projects, priorities, progress stats and an activity log.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">CRUD App</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="tasks">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="tasks">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">sehat-clinic</span></div>
-            <div class="preview pv-clinic">
-              <h4>Sehat Clinic</h4>
-              <p>Book a doctor, pick your time — no waiting in line.</p>
-              <div class="mini-row"><span class="mini">8 Doctors</span><span class="mini">Online Booking</span><span class="mini">Same-Day Slots</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>Sehat Clinic — Appointment System</h3>
-            <p>A complete clinic website: departments, doctor profiles with search, online appointment booking with time slots, a patient area to track or cancel visits, and a reception admin dashboard.</p>
-            <ul class="proj-feats"><li>8 doctors across 4 departments</li><li>Book by date &amp; time slot, with login</li><li>My Appointments: track or cancel</li><li>Admin: confirm visits &amp; manage availability</li></ul>
-            <div class="proj-meta"><span>6 pages</span><span>8 doctors</span><span>Login + Admin</span></div>
+            <div class="proj-top"><span class="proj-icon pv-clinic" aria-hidden="true">SC</span><h3>Sehat Clinic — Appointment System</h3></div>
+            <p>Clinic booking system with doctors, time slots and a reception dashboard.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Booking System</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="clinic">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="clinic">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">ghar-bazaar-properties</span></div>
-            <div class="preview pv-property">
-              <h4>GharBazaar</h4>
-              <p>Houses, plots &amp; flats in Muzaffargarh and Multan.</p>
-              <div class="mini-row"><span class="mini">Houses</span><span class="mini">Plots</span><span class="mini">Flats</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>GharBazaar — Property Website</h3>
-            <p>A real-estate platform with searchable listings, price sorting, favourites, enquiry forms that land in the agent inbox, and an admin panel to add new properties and manage availability.</p>
-            <ul class="proj-feats"><li>9 listings: houses, plots, flats, shops</li><li>Search, category filters &amp; price sorting</li><li>Save favourites &amp; send enquiries</li><li>Admin: add listings &amp; read enquiries</li></ul>
-            <div class="proj-meta"><span>6 pages</span><span>9 listings</span><span>Favourites + Admin</span></div>
+            <div class="proj-top"><span class="proj-icon pv-property" aria-hidden="true">G</span><h3>GharBazaar — Property Website</h3></div>
+            <p>Property listings with search, favourites, enquiries and an admin panel.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">Listings</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="property">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="property">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
         <article class="proj">
-          <div class="browser">
-            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">ilm-academy</span></div>
-            <div class="preview pv-academy">
-              <h4>Ilm Academy</h4>
-              <p>Learn web development, design &amp; office skills online.</p>
-              <div class="mini-row"><span class="mini">React Course</span><span class="mini">Certificates</span><span class="mini">Live Classes</span></div>
-            </div>
-          </div>
           <div class="proj-body">
-            <h3>Ilm Academy — Online Courses</h3>
-            <p>A complete learning platform: course catalogue with search and categories, enrolment with login, a My Learning area where lesson progress is tracked, and an admin dashboard for the academy.</p>
-            <ul class="proj-feats"><li>9 courses with levels, lessons &amp; ratings</li><li>Enrol online and track lesson progress</li><li>Instructors, reviews &amp; FAQs</li><li>Admin: enrolments, new courses &amp; inbox</li></ul>
-            <div class="proj-meta"><span>6 pages</span><span>9 courses</span><span>Login + Admin</span></div>
+            <div class="proj-top"><span class="proj-icon pv-academy" aria-hidden="true">IA</span><h3>Ilm Academy — Online Courses</h3></div>
+            <p>Online courses with enrolment, lesson progress and an academy dashboard.</p>
             <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">Express API</span><span class="tag">E-Learning</span></div>
-            <div class="proj-actions"><button class="btn btn-primary" data-demo="academy">▶ Live Demo</button></div>
+            <div class="proj-actions">
+              <button class="btn btn-primary" data-demo="academy">▶ Live Demo</button>
+            </div>
           </div>
         </article>
 
