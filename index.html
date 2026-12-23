@@ -836,6 +836,31 @@
   @media (max-width:900px){.cat-grid.cols3{grid-template-columns:1fr}.feat-grid.cols4{grid-template-columns:1fr 1fr}}
   @media (max-width:540px){.feat-grid.cols4{grid-template-columns:1fr}}
   .prod-grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .pv-fashion{background:linear-gradient(135deg,#111827,#be185d 60%,#f59e0b)}
+  .pv-diligent{background:linear-gradient(135deg,#0b2447,#155e9c 60%,#06b6d4)}
+  .pv-laube{background:linear-gradient(135deg,#27272a,#52525b 55%,#b45309)}
+  .pv-zonre{background:linear-gradient(135deg,#064e3b,#0d9488 55%,#0284c7)}
+  .real-badge{display:inline-flex;align-items:center;gap:6px;background:#dcfce7;color:#166534;font-size:.76rem;
+    font-weight:800;border-radius:999px;padding:4px 11px;margin-bottom:10px}
+  .real-badge i{width:7px;height:7px;border-radius:50%;background:#16a34a;flex:none}
+  .proj-actions{flex-wrap:wrap}
+  .skill-bars{display:grid;grid-template-columns:1fr 1fr;gap:20px 44px;margin-top:34px;background:var(--card);
+    border:1px solid var(--line);border-radius:20px;padding:28px}
+  .skill-bar .sb-top{display:flex;justify-content:space-between;font-weight:800;font-size:.95rem;margin-bottom:8px}
+  .skill-bar .sb-top span{color:var(--violet)}
+  .sb-track{height:10px;background:var(--violet-soft);border-radius:999px;overflow:hidden}
+  .sb-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--violet),#db2777);
+    transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+  .skill-bars.in .sb-fill{width:var(--w)}
+  @media (max-width:720px){.skill-bars{grid-template-columns:1fr}}
+  .app-hero-plain{background:linear-gradient(120deg,#fdf2f8,#fff7ed)}
+  .app-hero-plain2{background:linear-gradient(120deg,#eff6ff,#ecfeff)}
+  .app-hero-plain3{background:linear-gradient(120deg,#fafafa,#fef3c7)}
+  .app-hero-plain4{background:linear-gradient(120deg,#ecfdf5,#eff6ff)}
+  .wish-row{display:flex;gap:8px;margin-top:10px}
+  .wish-row button{flex:1;border:1.5px solid #e2e2ee;background:#fff;border-radius:10px;padding:8px 6px;
+    font-weight:800;font-size:.82rem;min-height:38px}
+  .wish-row button.on{background:#fdf2f8;border-color:#f9a8d4;color:#be185d}
   @media (max-width:900px){.prod-grid.cols3{grid-template-columns:1fr 1fr}}
   @media (max-width:500px){.prod-grid.cols3{grid-template-columns:1fr}}
 </style>
@@ -875,7 +900,7 @@
         </div>
         <div class="hero-meta">
           <div><b>Full-Stack</b><span>React + Node.js + Express</span></div>
-          <div><b>6 Full-Stack Demos</b><span>Login, orders, booking, admin &amp; API — try them live</span></div>
+          <div><b>10 Projects</b><span>4 live client websites + 6 full-stack demos with backend</span></div>
           <div><b>BSCS</b><span>Computer Science, in progress</span></div>
         </div>
       </div>
@@ -891,8 +916,8 @@
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <div class="marquee-set"><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span><span>Responsive Design</span><span>Backend Development</span></div>
-      <div class="marquee-set"><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span><span>Responsive Design</span><span>Backend Development</span></div>
+      <div class="marquee-set"><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span><span>Responsive Design</span><span>Backend Development</span><span>Next.js</span><span>JavaScript</span><span>2+ Years Experience</span></div>
+      <div class="marquee-set"><span>React</span><span>Node.js</span><span>Express</span><span>Tailwind CSS</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>REST APIs</span><span>Responsive Design</span><span>Backend Development</span><span>Next.js</span><span>JavaScript</span><span>2+ Years Experience</span></div>
     </div>
   </div>
 
@@ -910,7 +935,7 @@
           </i>Front-End Development</h3>
           <p>Fast, responsive interfaces that look right on phones, tablets and desktops.</p>
           <div class="tags">
-            <span class="tag">React</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+            <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">JavaScript</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
             <span class="tag">Tailwind CSS</span><span class="tag">Bootstrap</span><span class="tag">Responsive Design</span>
           </div>
         </div>
@@ -935,6 +960,10 @@
           </div>
         </div>
       </div>
+      <div class="skill-bars" id="skillBars" aria-label="Skill levels">
+        <div class="skill-bar"><div class="sb-top">HTML5<span>95%</span></div><div class="sb-track"><div class="sb-fill" style="--w:95%"></div></div></div><div class="skill-bar"><div class="sb-top">CSS3<span>90%</span></div><div class="sb-track"><div class="sb-fill" style="--w:90%"></div></div></div><div class="skill-bar"><div class="sb-top">JavaScript<span>85%</span></div><div class="sb-track"><div class="sb-fill" style="--w:85%"></div></div></div><div class="skill-bar"><div class="sb-top">React<span>80%</span></div><div class="sb-track"><div class="sb-fill" style="--w:80%"></div></div></div><div class="skill-bar"><div class="sb-top">Next.js<span>75%</span></div><div class="sb-track"><div class="sb-fill" style="--w:75%"></div></div></div><div class="skill-bar"><div class="sb-top">Tailwind CSS<span>90%</span></div><div class="sb-track"><div class="sb-fill" style="--w:90%"></div></div></div><div class="skill-bar"><div class="sb-top">Bootstrap<span>92%</span></div><div class="sb-track"><div class="sb-fill" style="--w:92%"></div></div></div><div class="skill-bar"><div class="sb-top">Node.js + Express<span>80%</span></div><div class="sb-track"><div class="sb-fill" style="--w:80%"></div></div></div>
+      </div>
+      <p style="color:var(--muted);font-weight:700;margin:16px 2px 0">2+ years of hands-on web development experience — from live client websites to complete full-stack applications.</p>
     </div>
   </section>
 
@@ -943,9 +972,101 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Featured <span>Projects</span></h2>
-        <p>Six complete, multi-page full-stack websites — not small samples. The restaurant, store, clinic, property and academy sites each have a home page, catalogue, login, checkout or booking flow, customer area and owner admin dashboard — and TaskFlow is a full task-board app with projects, priorities and an activity log. Press <b>Live Demo</b>, scroll through the whole site and use it like a real customer, then open the <b>API Console</b> inside to watch the Node.js + Express backend work live.</p>
+        <p><b>First, my 4 real live websites</b> — FashionStore, Diligent Technology, Laube Titanium and Zonre Health — each with a <b>Live Website</b> link to the actual site, plus a completed <b>Backend Demo</b> showing the Node.js + Express setup behind it: login, data, orders / quotes / bookings, owner admin dashboard and a live API Console. Then six complete, multi-page full-stack websites — not small samples. The restaurant, store, clinic, property and academy sites each have a home page, catalogue, login, checkout or booking flow, customer area and owner admin dashboard — and TaskFlow is a full task-board app with projects, priorities and an activity log. Press <b>Live Demo</b>, scroll through the whole site and use it like a real customer, then open the <b>API Console</b> inside to watch the Node.js + Express backend work live.</p>
       </div>
       <div class="proj-grid">
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/FashionStore</span></div>
+            <div class="preview pv-fashion">
+              <h4>FashionStore</h4>
+              <p>New-season fashion for men &amp; women — shop the collection online.</p>
+              <div class="mini-row"><span class="mini">Women</span><span class="mini">Men</span><span class="mini">Sale up to 50%</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <span class="real-badge"><i></i>Real Live Website</span>
+            <h3>FashionStore — E-Commerce Website</h3>
+            <p>A complete fashion e-commerce website: product catalogue with filtering, cart, checkout, wishlist, product compare and a fashion blog — now completed with a full backend setup (login, orders, admin &amp; API) in the demo.</p>
+            <ul class="proj-feats"><li>Catalogue with category filtering &amp; search</li><li>Cart, checkout &amp; order tracking</li><li>Wishlist &amp; product compare</li><li>Blog + owner admin dashboard</li></ul>
+            <div class="proj-meta"><span>E-Commerce</span><span>Cart + Wishlist</span><span>Login + Admin</span></div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Swiper</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/FashionStore/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
+              <button class="btn btn-ghost" data-demo="fashion" type="button">▶ Backend Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/diligentechnology</span></div>
+            <div class="preview pv-diligent">
+              <h4>Diligent Technology</h4>
+              <p>Corporate IT solutions &amp; services for growing businesses.</p>
+              <div class="mini-row"><span class="mini">IT Services</span><span class="mini">Industries</span><span class="mini">Get a Quote</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <span class="real-badge"><i></i>Real Live Website</span>
+            <h3>Diligent Technology — Corporate Website</h3>
+            <p>A corporate technology website presenting services, industries served and client testimonials, with a quote-request flow — completed with a backend setup so quote requests land in an admin inbox through the API.</p>
+            <ul class="proj-feats"><li>Services &amp; industries showcase</li><li>Client testimonials slider</li><li>Request-a-quote form with login</li><li>Admin inbox for quote requests</li></ul>
+            <div class="proj-meta"><span>Corporate</span><span>Quote System</span><span>Login + Admin</span></div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Swiper</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/diligentechnology/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
+              <button class="btn btn-ghost" data-demo="diligent" type="button">▶ Backend Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/Staginglaube</span></div>
+            <div class="preview pv-laube">
+              <h4>Laube Titanium</h4>
+              <p>Industrial titanium products, engineered to specification.</p>
+              <div class="mini-row"><span class="mini">Titanium Grades</span><span class="mini">Specifications</span><span class="mini">Global Markets</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <span class="real-badge"><i></i>Real Live Website</span>
+            <h3>Laube Titanium — Industrial Website</h3>
+            <p>An industrial B2B website for titanium products: full catalogue with technical specifications, markets served and quality standards — completed with a backend RFQ (request-for-quote) system and admin panel.</p>
+            <ul class="proj-feats"><li>Titanium product catalogue with specs</li><li>Markets &amp; quality / certification sections</li><li>RFQ enquiry flow with login</li><li>Admin panel for enquiries &amp; products</li></ul>
+            <div class="proj-meta"><span>Industrial B2B</span><span>Catalogue + Specs</span><span>RFQ + Admin</span></div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/Staginglaube/index.html" target="_blank" rel="noopener">🌐 Live Website</a>
+              <button class="btn btn-ghost" data-demo="laube" type="button">▶ Backend Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="browser">
+            <div class="browser-bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span class="url">yaqoob.basitbaloch.com/porfolio/Zoner</span></div>
+            <div class="preview pv-zonre">
+              <h4>Zonre Health</h4>
+              <p>Quality healthcare — book your doctor appointment online.</p>
+              <div class="mini-row"><span class="mini">Doctors</span><span class="mini">Appointments</span><span class="mini">Health Blog</span></div>
+            </div>
+          </div>
+          <div class="proj-body">
+            <span class="real-badge"><i></i>Real Live Website</span>
+            <h3>Zonre Health — Healthcare Website</h3>
+            <p>A healthcare website with doctor profiles, medical services and a health blog — completed with online appointment booking, a patient area and a reception admin dashboard powered by the backend API.</p>
+            <ul class="proj-feats"><li>Doctor profiles &amp; medical services</li><li>Online appointment booking with time slots</li><li>Patient area: track or cancel visits</li><li>Reception admin dashboard</li></ul>
+            <div class="proj-meta"><span>Healthcare</span><span>Booking System</span><span>Login + Admin</span></div>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Bootstrap</span><span class="tag">Node.js + Express</span></div>
+            <div class="proj-actions">
+              <a class="btn btn-primary" href="https://yaqoob.basitbaloch.com/porfolio/Zoner/zoner.html" target="_blank" rel="noopener">🌐 Live Website</a>
+              <button class="btn btn-ghost" data-demo="zonre" type="button">▶ Backend Demo</button>
+            </div>
+          </div>
+        </article>
 
         <article class="proj">
           <div class="browser">
@@ -1144,6 +1265,10 @@
         <div class="profile-item"><small>Availability</small><b>Jobs &amp; freelance — Muzaffargarh, Multan &amp; remote</b></div>
         <div class="profile-item"><small>Education</small><b>BSCS in progress · ICS · Matric Science</b></div>
         <div class="profile-item"><small>Certificate</small><b>Web Development — completed</b></div>
+        <div class="profile-item"><small>Experience</small><b>2+ years — web development</b></div>
+        <div class="profile-item"><small>GitHub</small><b><a href="https://github.com/yaqoob-baloch" target="_blank" rel="noopener">github.com/yaqoob-baloch</a></b></div>
+        <div class="profile-item"><small>LinkedIn</small><b><a href="https://www.linkedin.com/in/yaqoob-baloch-3b0a993b6/" target="_blank" rel="noopener">linkedin.com/in/yaqoob-baloch</a></b></div>
+        <div class="profile-item"><small>Live Portfolio</small><b><a href="https://yaqoob.basitbaloch.com/" target="_blank" rel="noopener">yaqoob.basitbaloch.com</a></b></div>
       </div>
     </div>
   </section>
@@ -1269,7 +1394,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 <b>Muhammad Yaqoob Ahmad</b> · Full-Stack Web Developer · Muzaffargarh, Punjab, Pakistan<br /><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a> · <a href="tel:+923438136517">+92 343 8136517</a> · <a href="https://wa.me/923438136517" target="_blank" rel="noopener">WhatsApp</a> · React · Node.js · Express</div>
+  <div class="wrap">© 2026 <b>Muhammad Yaqoob Ahmad</b> · Full-Stack Web Developer · Muzaffargarh, Punjab, Pakistan<br /><a href="mailto:yaqoobahmad.dgk@gmail.com">yaqoobahmad.dgk@gmail.com</a> · <a href="tel:+923438136517">+92 343 8136517</a> · <a href="https://wa.me/923438136517" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://github.com/yaqoob-baloch" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/yaqoob-baloch-3b0a993b6/" target="_blank" rel="noopener">LinkedIn</a> · React · Node.js · Express</div>
 </footer>
 
 <!-- ============ DEMO: RESTAURANT (full-stack) ============ -->
@@ -2150,6 +2275,191 @@
   </div>
 </div>
 
+
+<div class="demo" id="demo-fashion" role="dialog" aria-modal="true" aria-label="FashionStore completed full-stack demo">
+  <div class="demo-bar">
+    <button class="back" data-close type="button">← Back to Portfolio</button>
+    <b>FashionStore</b><span>Completed with backend — Node.js + Express API, login &amp; admin</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll"><div class="demo-inner">
+    <nav class="app-nav" aria-label="FashionStore">
+      <span class="app-brand" style="color:#be185d">Fashion<span style='color:#f59e0b'>Store</span></span>
+      <div class="app-links" data-nav="fashion"><button class="on" data-view-btn="home" type="button">Home</button><button class="" data-view-btn="shop" type="button">Shop</button><button class="" data-view-btn="mine" type="button">My Orders</button><button class="" data-view-btn="admin" type="button">Admin</button></div>
+      <div class="app-actions">
+        <button class="cart-pill" data-view-btn="action" type="button">Cart · <span id="fashionCount">0</span></button>
+        <span data-auth-slot></span>
+      </div>
+    </nav>
+    <div class="view on" data-view="home">
+      <div class="app-hero app-hero-plain"><div class="hero-copy">
+        <span class="badge badge-violet">E-Commerce · New Season Collection</span>
+        <h2>New-season fashion,<br />delivered to your door.</h2><p>Shop women, men and accessories with filtering, wishlist and compare — then checkout with login and track your order.</p>
+        <div class="cta-row">
+          <button class="cta" style="background:#be185d;color:#fff" data-view-btn="shop" type="button">Shop Collection</button>
+          <a class="cta cta-light" href="https://yaqoob.basitbaloch.com/porfolio/FashionStore/index.html" target="_blank" rel="noopener">🌐 Open Live Website</a>
+        </div>
+      </div></div>
+      <div class="stat-strip"><div class="stat-box"><b>12+</b><span>Products in catalogue</span></div><div class="stat-box"><b>50%</b><span>Season sale</span></div><div class="stat-box"><b>COD</b><span>Cash on delivery</span></div><div class="stat-box"><b>7 days</b><span>Easy returns</span></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Featured</h3><p>Loaded live from the Express API — open the API Console to see the request.</p></div>
+        <span class="sp"></span><button class="pill" data-view-btn="shop" type="button">View all →</button></div>
+        <div class="prod-grid cols3" id="fashionFeatured"></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Backend setup</h3><p>How this project is completed behind the scenes.</p></div></div>
+        <div class="feat-grid"><div class="feat"><h4>Express REST API</h4><p>GET /api/fashion/products, POST /api/fashion/orders — catalogue, cart and orders served by Node.js + Express.</p></div><div class="feat"><h4>JWT Login</h4><p>Customers login before checkout; orders are saved against their account.</p></div><div class="feat"><h4>Owner Admin</h4><p>Sales stats, order status updates, stock control and add-new-product — all through the API.</p></div></div></div>
+    </div>
+    <div class="view" data-view="shop">
+      <div class="toolbar">
+        <div class="search-box"><input id="fashionSearch" type="search" placeholder="Search…" aria-label="Search" /></div>
+      </div>
+      <div class="r-filters" id="fashionFilters" style="margin-top:14px"></div>
+      <div class="prod-grid cols3" id="fashionGrid"></div>
+    </div>
+    <div class="view" data-view="action"><div id="fashionAction"></div></div>
+    <div class="view" data-view="mine"><div class="app-sec"><div class="app-sec-head"><div><h3 id="fashionMineTitle">My activity</h3></div></div><div id="fashionMine"></div></div></div>
+    <div class="view" data-view="admin"><div id="fashionAdmin"></div></div>
+    <footer class="app-footer"><b>FashionStore</b><span>Live site: <a href="https://yaqoob.basitbaloch.com/porfolio/FashionStore/index.html" target="_blank" rel="noopener">https://yaqoob.basitbaloch.com/porfolio/FashionStore/index.html</a></span><span class="sp"></span>
+      <span>Completed by Muhammad Yaqoob Ahmad · HTML/CSS/JS + Node.js + Express</span></footer>
+  </div></div>
+</div>
+
+<div class="demo" id="demo-diligent" role="dialog" aria-modal="true" aria-label="Diligent Technology completed full-stack demo">
+  <div class="demo-bar">
+    <button class="back" data-close type="button">← Back to Portfolio</button>
+    <b>Diligent Technology</b><span>Completed with backend — Node.js + Express API, login &amp; admin</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll"><div class="demo-inner">
+    <nav class="app-nav" aria-label="Diligent Technology">
+      <span class="app-brand" style="color:#155e9c">Diligent<span style='color:#06b6d4'>Tech</span></span>
+      <div class="app-links" data-nav="diligent"><button class="on" data-view-btn="home" type="button">Home</button><button class="" data-view-btn="shop" type="button">Services</button><button class="" data-view-btn="mine" type="button">My Quotes</button><button class="" data-view-btn="admin" type="button">Admin</button></div>
+      <div class="app-actions">
+        <button class="cart-pill" data-view-btn="action" type="button">Quote · <span id="diligentCount">0</span></button>
+        <span data-auth-slot></span>
+      </div>
+    </nav>
+    <div class="view on" data-view="home">
+      <div class="app-hero app-hero-plain2"><div class="hero-copy">
+        <span class="badge badge-violet">Corporate IT Solutions</span>
+        <h2>Technology that moves<br />your business forward.</h2><p>Web development, cloud, security and support services for healthcare, retail, education and manufacturing — request a quote online.</p>
+        <div class="cta-row">
+          <button class="cta" style="background:#155e9c;color:#fff" data-view-btn="shop" type="button">Explore Services</button>
+          <a class="cta cta-light" href="https://yaqoob.basitbaloch.com/porfolio/diligentechnology/index.html" target="_blank" rel="noopener">🌐 Open Live Website</a>
+        </div>
+      </div></div>
+      <div class="stat-strip"><div class="stat-box"><b>120+</b><span>Projects delivered</span></div><div class="stat-box"><b>40+</b><span>Business clients</span></div><div class="stat-box"><b>24/7</b><span>Support desk</span></div><div class="stat-box"><b>98%</b><span>Client satisfaction</span></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Featured</h3><p>Loaded live from the Express API — open the API Console to see the request.</p></div>
+        <span class="sp"></span><button class="pill" data-view-btn="shop" type="button">View all →</button></div>
+        <div class="prod-grid cols3" id="diligentFeatured"></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Backend setup</h3><p>How this project is completed behind the scenes.</p></div></div>
+        <div class="feat-grid"><div class="feat"><h4>Express REST API</h4><p>GET /api/diligent/services, POST /api/diligent/quotes — services and quote requests via Node.js + Express.</p></div><div class="feat"><h4>JWT Login</h4><p>Clients login to submit and track quote requests.</p></div><div class="feat"><h4>Admin Inbox</h4><p>Every quote lands in the admin dashboard with status tracking: New → Contacted → Quoted.</p></div></div></div>
+    </div>
+    <div class="view" data-view="shop">
+      <div class="toolbar">
+        <div class="search-box"><input id="diligentSearch" type="search" placeholder="Search…" aria-label="Search" /></div>
+      </div>
+      <div class="r-filters" id="diligentFilters" style="margin-top:14px"></div>
+      <div class="prod-grid cols3" id="diligentGrid"></div>
+    </div>
+    <div class="view" data-view="action"><div id="diligentAction"></div></div>
+    <div class="view" data-view="mine"><div class="app-sec"><div class="app-sec-head"><div><h3 id="diligentMineTitle">My activity</h3></div></div><div id="diligentMine"></div></div></div>
+    <div class="view" data-view="admin"><div id="diligentAdmin"></div></div>
+    <footer class="app-footer"><b>Diligent Technology</b><span>Live site: <a href="https://yaqoob.basitbaloch.com/porfolio/diligentechnology/index.html" target="_blank" rel="noopener">https://yaqoob.basitbaloch.com/porfolio/diligentechnology/index.html</a></span><span class="sp"></span>
+      <span>Completed by Muhammad Yaqoob Ahmad · HTML/CSS/JS + Node.js + Express</span></footer>
+  </div></div>
+</div>
+
+<div class="demo" id="demo-laube" role="dialog" aria-modal="true" aria-label="Laube Titanium completed full-stack demo">
+  <div class="demo-bar">
+    <button class="back" data-close type="button">← Back to Portfolio</button>
+    <b>Laube Titanium</b><span>Completed with backend — Node.js + Express API, login &amp; admin</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll"><div class="demo-inner">
+    <nav class="app-nav" aria-label="Laube Titanium">
+      <span class="app-brand" style="color:#3f3f46">Laube<span style='color:#b45309'> Titanium</span></span>
+      <div class="app-links" data-nav="laube"><button class="on" data-view-btn="home" type="button">Home</button><button class="" data-view-btn="shop" type="button">Catalogue</button><button class="" data-view-btn="mine" type="button">My RFQs</button><button class="" data-view-btn="admin" type="button">Admin</button></div>
+      <div class="app-actions">
+        <button class="cart-pill" data-view-btn="action" type="button">RFQ · <span id="laubeCount">0</span></button>
+        <span data-auth-slot></span>
+      </div>
+    </nav>
+    <div class="view on" data-view="home">
+      <div class="app-hero app-hero-plain3"><div class="hero-copy">
+        <span class="badge badge-violet">Industrial Titanium · B2B</span>
+        <h2>Titanium products,<br />engineered to specification.</h2><p>Sheets, bars, tubes and fasteners in certified grades — browse the catalogue with full specs and send an RFQ for bulk pricing.</p>
+        <div class="cta-row">
+          <button class="cta" style="background:#3f3f46;color:#fff" data-view-btn="shop" type="button">Browse Catalogue</button>
+          <a class="cta cta-light" href="https://yaqoob.basitbaloch.com/porfolio/Staginglaube/index.html" target="_blank" rel="noopener">🌐 Open Live Website</a>
+        </div>
+      </div></div>
+      <div class="stat-strip"><div class="stat-box"><b>Grade 1–5</b><span>Titanium grades</span></div><div class="stat-box"><b>ASTM</b><span>Certified quality</span></div><div class="stat-box"><b>30+</b><span>Export markets</span></div><div class="stat-box"><b>ISO 9001</b><span>Quality system</span></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Featured</h3><p>Loaded live from the Express API — open the API Console to see the request.</p></div>
+        <span class="sp"></span><button class="pill" data-view-btn="shop" type="button">View all →</button></div>
+        <div class="prod-grid cols3" id="laubeFeatured"></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Backend setup</h3><p>How this project is completed behind the scenes.</p></div></div>
+        <div class="feat-grid"><div class="feat"><h4>Express REST API</h4><p>GET /api/laube/products, POST /api/laube/rfq — catalogue, specs and enquiries via Node.js + Express.</p></div><div class="feat"><h4>JWT Login</h4><p>Buyers login to submit RFQs and track replies.</p></div><div class="feat"><h4>Admin Panel</h4><p>RFQ inbox with status flow, product management and enquiry stats.</p></div></div></div>
+    </div>
+    <div class="view" data-view="shop">
+      <div class="toolbar">
+        <div class="search-box"><input id="laubeSearch" type="search" placeholder="Search…" aria-label="Search" /></div>
+      </div>
+      <div class="r-filters" id="laubeFilters" style="margin-top:14px"></div>
+      <div class="prod-grid cols3" id="laubeGrid"></div>
+    </div>
+    <div class="view" data-view="action"><div id="laubeAction"></div></div>
+    <div class="view" data-view="mine"><div class="app-sec"><div class="app-sec-head"><div><h3 id="laubeMineTitle">My activity</h3></div></div><div id="laubeMine"></div></div></div>
+    <div class="view" data-view="admin"><div id="laubeAdmin"></div></div>
+    <footer class="app-footer"><b>Laube Titanium</b><span>Live site: <a href="https://yaqoob.basitbaloch.com/porfolio/Staginglaube/index.html" target="_blank" rel="noopener">https://yaqoob.basitbaloch.com/porfolio/Staginglaube/index.html</a></span><span class="sp"></span>
+      <span>Completed by Muhammad Yaqoob Ahmad · HTML/CSS/JS + Node.js + Express</span></footer>
+  </div></div>
+</div>
+
+<div class="demo" id="demo-zonre" role="dialog" aria-modal="true" aria-label="Zonre Health completed full-stack demo">
+  <div class="demo-bar">
+    <button class="back" data-close type="button">← Back to Portfolio</button>
+    <b>Zonre Health</b><span>Completed with backend — Node.js + Express API, login &amp; admin</span>
+    <button class="api-btn" data-api-toggle type="button">API Console <span class="api-count" data-api-count>0</span></button>
+  </div>
+  <div class="demo-scroll"><div class="demo-inner">
+    <nav class="app-nav" aria-label="Zonre Health">
+      <span class="app-brand" style="color:#0d9488">Zonre<span style='color:#0284c7'> Health</span></span>
+      <div class="app-links" data-nav="zonre"><button class="on" data-view-btn="home" type="button">Home</button><button class="" data-view-btn="shop" type="button">Doctors</button><button class="" data-view-btn="mine" type="button">My Appointments</button><button class="" data-view-btn="admin" type="button">Admin</button></div>
+      <div class="app-actions">
+        <button class="cart-pill" data-view-btn="action" type="button">Book · <span id="zonreCount">0</span></button>
+        <span data-auth-slot></span>
+      </div>
+    </nav>
+    <div class="view on" data-view="home">
+      <div class="app-hero app-hero-plain4"><div class="hero-copy">
+        <span class="badge badge-violet">Healthcare · Book Online</span>
+        <h2>Quality healthcare,<br />booked in minutes.</h2><p>Experienced doctors across cardiology, paediatrics, dermatology and general medicine — pick a doctor, date and time slot online.</p>
+        <div class="cta-row">
+          <button class="cta" style="background:#0d9488;color:#fff" data-view-btn="shop" type="button">Find a Doctor</button>
+          <a class="cta cta-light" href="https://yaqoob.basitbaloch.com/porfolio/Zoner/zoner.html" target="_blank" rel="noopener">🌐 Open Live Website</a>
+        </div>
+      </div></div>
+      <div class="stat-strip"><div class="stat-box"><b>8+</b><span>Specialist doctors</span></div><div class="stat-box"><b>4</b><span>Departments</span></div><div class="stat-box"><b>Same-day</b><span>Appointments</span></div><div class="stat-box"><b>4.9 ★</b><span>Patient rating</span></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Featured</h3><p>Loaded live from the Express API — open the API Console to see the request.</p></div>
+        <span class="sp"></span><button class="pill" data-view-btn="shop" type="button">View all →</button></div>
+        <div class="prod-grid cols3" id="zonreFeatured"></div></div>
+      <div class="app-sec"><div class="app-sec-head"><div><h3>Backend setup</h3><p>How this project is completed behind the scenes.</p></div></div>
+        <div class="feat-grid"><div class="feat"><h4>Express REST API</h4><p>GET /api/zonre/doctors, POST /api/zonre/appointments — doctors and bookings via Node.js + Express.</p></div><div class="feat"><h4>JWT Login</h4><p>Patients login to book, track or cancel appointments.</p></div><div class="feat"><h4>Reception Admin</h4><p>Confirm visits, manage doctor availability and see daily appointment stats.</p></div></div></div>
+    </div>
+    <div class="view" data-view="shop">
+      <div class="toolbar">
+        <div class="search-box"><input id="zonreSearch" type="search" placeholder="Search…" aria-label="Search" /></div>
+      </div>
+      <div class="r-filters" id="zonreFilters" style="margin-top:14px"></div>
+      <div class="prod-grid cols3" id="zonreGrid"></div>
+    </div>
+    <div class="view" data-view="action"><div id="zonreAction"></div></div>
+    <div class="view" data-view="mine"><div class="app-sec"><div class="app-sec-head"><div><h3 id="zonreMineTitle">My activity</h3></div></div><div id="zonreMine"></div></div></div>
+    <div class="view" data-view="admin"><div id="zonreAdmin"></div></div>
+    <footer class="app-footer"><b>Zonre Health</b><span>Live site: <a href="https://yaqoob.basitbaloch.com/porfolio/Zoner/zoner.html" target="_blank" rel="noopener">https://yaqoob.basitbaloch.com/porfolio/Zoner/zoner.html</a></span><span class="sp"></span>
+      <span>Completed by Muhammad Yaqoob Ahmad · HTML/CSS/JS + Node.js + Express</span></footer>
+  </div></div>
+</div>
+
 <!-- ============ AUTH MODAL ============ -->
 <div class="modal-wrap" id="authModal" role="dialog" aria-modal="true" aria-label="Login">
   <div class="modal">
@@ -2191,7 +2501,8 @@
   <div class="api-routes">
     <b>POST</b> /api/auth/login · <b>GET</b> /api/menu · <b>POST</b> /api/orders · <b>PATCH</b> /api/orders/:id<br />
     <b>GET</b> /api/products · <b>POST</b> /api/messages · <b>POST</b> /api/tasks · <b>DELETE</b> /api/tasks/:id<br />
-    <b>GET</b> /api/doctors · <b>POST</b> /api/appointments · <b>GET</b> /api/properties · <b>GET</b> /api/courses · <b>POST</b> /api/enrollments
+    <b>GET</b> /api/doctors · <b>POST</b> /api/appointments · <b>GET</b> /api/properties · <b>GET</b> /api/courses · <b>POST</b> /api/enrollments<br />
+    <b>GET</b> /api/fashion/products · <b>POST</b> /api/fashion/orders · <b>POST</b> /api/diligent/quotes · <b>POST</b> /api/laube/rfq · <b>POST</b> /api/zonre/appointments
   </div>
   <div class="api-log" id="apiLog">
     <div class="api-empty">No requests yet. Login, add something to a cart, place an order or send a message — every backend call will appear here live with its response.</div>
@@ -2402,6 +2713,8 @@
       return { success: true, count: properties.length, listings: properties.map(function(x){ return x.title; }) }; });
     if (id === "academy") api("GET", "/api/courses", null, function(){
       return { success: true, count: courses.length, courses: courses.map(function(c){ return c.title; }) }; });
+    if (REAL[id]) api("GET", REAL[id].apiBase, null, function(){
+      return { success: true, count: REAL[id].items.length, items: REAL[id].items.map(function(x){ return x.name; }) }; });
   }
   function close(){
     if (openDemo){ openDemo.classList.remove("open"); openDemo = null; }
@@ -3500,6 +3813,256 @@
   });
   handleContactForm("aContactForm", "ac", aMessages, renderAAdmin, "Ilm Academy");
 
+  /* ================= 4 REAL PROJECTS — COMPLETED WITH BACKEND =================
+     FashionStore, Diligent Technology, Laube Titanium, Zonre Health:
+     live websites completed with a Node.js + Express style backend demo —
+     catalogue data, JWT login, orders/quotes/RFQ/appointments, admin + API log. */
+  var REAL = {
+    fashion: { apiBase:"/api/fashion/products", postPath:"/api/fashion/orders", kind:"cart",
+      mineTitle:"My Orders", actionTitle:"Checkout", submitLabel:"Place Order", statuses:["Placed","Packed","Shipped","Delivered"],
+      cats:[["all","All"],["women","Women"],["men","Men"],["accessories","Accessories"]],
+      items:[
+        {id:"f1",name:"Floral Summer Dress",cat:"women",price:3499,old:4999,color:"#be185d",rating:4.8,stock:14,desc:"Light chiffon dress with floral print, sizes S–XL."},
+        {id:"f2",name:"Embroidered Kurti",cat:"women",price:2799,old:3599,color:"#9d174d",rating:4.7,stock:20,desc:"Cotton kurti with neckline embroidery."},
+        {id:"f3",name:"Denim Jacket — Women",cat:"women",price:4299,color:"#1d4ed8",rating:4.6,stock:8,desc:"Classic blue denim, cropped fit."},
+        {id:"f4",name:"Men's Oxford Shirt",cat:"men",price:2499,old:3199,color:"#155e9c",rating:4.7,stock:25,desc:"Wrinkle-free formal shirt, slim fit."},
+        {id:"f5",name:"Slim-Fit Chinos",cat:"men",price:2199,color:"#92400e",rating:4.5,stock:18,desc:"Stretch cotton chinos in khaki."},
+        {id:"f6",name:"Graphic T-Shirt",cat:"men",price:1299,old:1799,color:"#111827",rating:4.6,stock:40,desc:"Premium cotton tee with chest print."},
+        {id:"f7",name:"Leather Handbag",cat:"accessories",price:5499,color:"#78350f",rating:4.9,stock:6,desc:"Genuine leather tote with zip pocket."},
+        {id:"f8",name:"Aviator Sunglasses",cat:"accessories",price:1899,color:"#0f766e",rating:4.4,stock:30,desc:"UV400 polarised lenses, metal frame."},
+        {id:"f9",name:"Running Sneakers",cat:"accessories",price:6499,old:7999,color:"#dc2626",rating:4.8,stock:12,desc:"Breathable mesh, cushioned sole."}
+      ], records:[], cart:{}, wish:{}, compare:{} },
+    diligent: { apiBase:"/api/diligent/services", postPath:"/api/diligent/quotes", kind:"lead",
+      mineTitle:"My Quote Requests", actionTitle:"Request a Quote", submitLabel:"Send Quote Request",
+      statuses:["New","Contacted","Quoted","Closed"], leadField:"Project details",
+      cats:[["all","All Services"],["web","Web & Software"],["cloud","Cloud & IT"],["security","Security"]],
+      items:[
+        {id:"dt1",name:"Web Development",cat:"web",price:0,color:"#155e9c",rating:4.9,desc:"Corporate websites, e-commerce and web apps — React, Next.js and Node.js."},
+        {id:"dt2",name:"Custom Software",cat:"web",price:0,color:"#1d4ed8",rating:4.8,desc:"ERP, CRM and business automation tailored to your workflow."},
+        {id:"dt3",name:"Mobile App Development",cat:"web",price:0,color:"#0284c7",rating:4.7,desc:"Android & iOS apps with secure backend APIs."},
+        {id:"dt4",name:"Cloud Migration",cat:"cloud",price:0,color:"#06b6d4",rating:4.8,desc:"Move servers and data to the cloud with zero downtime."},
+        {id:"dt5",name:"Managed IT Support",cat:"cloud",price:0,color:"#0e7490",rating:4.9,desc:"24/7 helpdesk, network monitoring and maintenance."},
+        {id:"dt6",name:"Cyber Security Audit",cat:"security",price:0,color:"#0b2447",rating:4.9,desc:"Vulnerability testing, firewall setup and compliance checks."}
+      ], records:[], cart:{}, wish:{}, compare:{} },
+    laube: { apiBase:"/api/laube/products", postPath:"/api/laube/rfq", kind:"lead",
+      mineTitle:"My RFQ Enquiries", actionTitle:"Request for Quote (RFQ)", submitLabel:"Send RFQ",
+      statuses:["New","Reviewing","Quoted","Closed"], leadField:"Quantity & requirements",
+      cats:[["all","All Products"],["sheet","Sheets & Plates"],["bar","Bars & Rods"],["tube","Tubes & Pipes"]],
+      items:[
+        {id:"l1",name:"Titanium Sheet Grade 2",cat:"sheet",price:0,color:"#52525b",rating:4.9,desc:"ASTM B265 · 0.5–10 mm · commercially pure, excellent corrosion resistance.",spec:"Grade 2 · ASTM B265"},
+        {id:"l2",name:"Titanium Plate Grade 5",cat:"sheet",price:0,color:"#3f3f46",rating:4.8,desc:"Ti-6Al-4V aerospace grade plate, 5–50 mm thickness.",spec:"Grade 5 · Ti-6Al-4V"},
+        {id:"l3",name:"Titanium Bar Grade 5",cat:"bar",price:0,color:"#78716c",rating:4.8,desc:"Round bar Ø6–200 mm, AMS 4928, high strength-to-weight.",spec:"Grade 5 · AMS 4928"},
+        {id:"l4",name:"Titanium Rod Grade 1",cat:"bar",price:0,color:"#a8a29e",rating:4.7,desc:"Softest, most formable grade — chemical processing use.",spec:"Grade 1 · ASTM B348"},
+        {id:"l5",name:"Titanium Tube Grade 2",cat:"tube",price:0,color:"#57534e",rating:4.9,desc:"Seamless tube for heat exchangers & desalination plants.",spec:"Grade 2 · ASTM B338"},
+        {id:"l6",name:"Titanium Pipe Grade 7",cat:"tube",price:0,color:"#44403c",rating:4.8,desc:"Palladium-enhanced grade for acid environments.",spec:"Grade 7 · ASTM B861"}
+      ], records:[], cart:{}, wish:{}, compare:{} },
+    zonre: { apiBase:"/api/zonre/doctors", postPath:"/api/zonre/appointments", kind:"booking",
+      mineTitle:"My Appointments", actionTitle:"Book Appointment", submitLabel:"Confirm Appointment",
+      statuses:["Booked","Confirmed","Completed","Cancelled"], leadField:"Reason for visit",
+      cats:[["all","All Doctors"],["cardio","Cardiology"],["paeds","Paediatrics"],["derm","Dermatology"],["general","General"]],
+      items:[
+        {id:"z1",name:"Dr. Ayesha Khan",cat:"cardio",price:2500,color:"#be185d",rating:4.9,desc:"MBBS, FCPS Cardiology · 12 yrs experience · Mon–Fri, 10 AM–2 PM."},
+        {id:"z2",name:"Dr. Bilal Ahmed",cat:"paeds",price:1800,color:"#0284c7",rating:4.8,desc:"MBBS, FCPS Paediatrics · child specialist · Mon–Sat, 4–8 PM."},
+        {id:"z3",name:"Dr. Sara Malik",cat:"derm",price:2000,color:"#0d9488",rating:4.9,desc:"MBBS, MCPS Dermatology · skin & laser · Tue/Thu/Sat, 12–5 PM."},
+        {id:"z4",name:"Dr. Usman Tariq",cat:"general",price:1200,color:"#155e9c",rating:4.7,desc:"MBBS · family physician · Daily, 9 AM–9 PM."},
+        {id:"z5",name:"Dr. Hira Shahid",cat:"cardio",price:2500,color:"#9d174d",rating:4.8,desc:"MBBS, MD Cardiology · echo & ECG · Wed/Fri, 3–7 PM."},
+        {id:"z6",name:"Dr. Ali Raza",cat:"general",price:1200,color:"#0f766e",rating:4.6,desc:"MBBS · diabetes & hypertension care · Mon–Fri, 5–9 PM."}
+      ], records:[], cart:{}, wish:{}, compare:{} }
+  };
+  function realItemCard(appId, it){
+    var app = REAL[appId];
+    var priceHtml = it.price ? '<span class="price">' + (it.old ? '<span class="old-price">' + rs(it.old) + '</span>' : '') + rs(it.price) + '</span>'
+                             : '<span class="badge badge-teal">' + (appId === "laube" ? esc(it.spec || "Certified") : "Quote on request") + '</span>';
+    var btnLabel = app.kind === "cart" ? "Add to Cart" : (app.kind === "booking" ? "Book" : (appId === "laube" ? "Add to RFQ" : "Get Quote"));
+    var wishRow = appId === "fashion"
+      ? '<div class="wish-row"><button type="button" data-wish="' + it.id + '" class="' + (app.wish[it.id] ? "on" : "") + '">' + (app.wish[it.id] ? "♥ In Wishlist" : "♡ Wishlist") + '</button>' +
+        '<button type="button" data-compare="' + it.id + '" class="' + (app.compare[it.id] ? "on" : "") + '">' + (app.compare[it.id] ? "✓ Comparing" : "Compare") + '</button></div>' : "";
+    return '<article class="prod"><div class="thumb" style="background:linear-gradient(135deg,' + it.color + ',' + it.color + 'bb)">' +
+      esc(it.name.split(" ").map(function(w){ return w[0]; }).slice(0,2).join("")) + '</div>' +
+      '<div class="body"><div class="card-top"><span class="badge badge-grey">' + esc(it.cat) + '</span>' +
+      '<span class="rating">★ ' + it.rating + '</span>' +
+      (it.stock !== undefined ? '<span class="badge ' + (it.stock > 0 ? "badge-green" : "badge-red") + '">' + (it.stock > 0 ? it.stock + " in stock" : "Out of stock") + '</span>' : '') + '</div>' +
+      '<h3>' + esc(it.name) + '</h3><p>' + esc(it.desc) + '</p>' +
+      '<div class="row">' + priceHtml + '<button class="add" type="button" data-add="' + it.id + '">' + btnLabel + '</button></div>' +
+      wishRow + '</div></article>';
+  }
+  function renderReal(appId){
+    var app = REAL[appId];
+    var q = ($(appId + "Search").value || "").toLowerCase();
+    var catBtn = document.querySelector("#" + appId + "Filters .pill.on");
+    var cat = catBtn ? catBtn.getAttribute("data-cat") : "all";
+    var list = app.items.filter(function(it){
+      return (cat === "all" || it.cat === cat) && (it.name + " " + it.desc).toLowerCase().indexOf(q) > -1;
+    });
+    $(appId + "Grid").innerHTML = list.length ? list.map(function(it){ return realItemCard(appId, it); }).join("")
+      : '<div class="empty-state"><b>Kuch nahi mila</b>Search ya category badal kar dekhein.</div>';
+    $(appId + "Featured").innerHTML = app.items.slice(0,3).map(function(it){ return realItemCard(appId, it); }).join("");
+    var count = Object.keys(app.cart).reduce(function(a,k){ return a + app.cart[k]; }, 0);
+    $(appId + "Count").textContent = count;
+    renderRealAction(appId); renderRealMine(appId); renderRealAdmin(appId);
+  }
+  function cartLines(app){
+    return Object.keys(app.cart).map(function(id){
+      var it = app.items.filter(function(x){ return x.id === id; })[0];
+      return { item: it, qty: app.cart[id] };
+    }).filter(function(l){ return l.item && l.qty > 0; });
+  }
+  function renderRealAction(appId){
+    var app = REAL[appId], box = $(appId + "Action");
+    var lines = cartLines(app);
+    var total = lines.reduce(function(a,l){ return a + (l.item.price || 0) * l.qty; }, 0);
+    var linesHtml = lines.length ? lines.map(function(l){
+      return '<div class="line-row"><div class="nm"><b>' + esc(l.item.name) + '</b><span>' +
+        (l.item.price ? rs(l.item.price) + " each" : esc(l.item.spec || "Price on quote")) + '</span></div>' +
+        '<span class="qty-ctl"><button type="button" data-dec="' + l.item.id + '">−</button><b>' + l.qty + '</b>' +
+        '<button type="button" data-inc="' + l.item.id + '">+</button></span>' +
+        '<button class="remove-btn" type="button" data-rem="' + l.item.id + '">Remove</button></div>';
+    }).join("") : '<div class="empty-state"><b>Abhi kuch select nahi kiya</b>Pehle catalogue se item add karein, phir yahan complete karein.</div>';
+    var extra = app.kind === "booking"
+      ? '<div class="field"><label for="' + appId + 'Date">Appointment date</label><input id="' + appId + 'Date" type="date" required /></div>' +
+        '<div class="field"><label for="' + appId + 'Slot">Time slot</label><select id="' + appId + 'Slot"><option>10:00 AM</option><option>11:30 AM</option><option>2:00 PM</option><option>4:30 PM</option><option>6:00 PM</option></select></div>'
+      : (app.kind === "cart"
+        ? '<div class="field full"><label for="' + appId + 'Addr">Delivery address</label><input id="' + appId + 'Addr" required placeholder="House, street, city" /></div>' +
+          '<div class="field full"><label>Payment</label><div class="pay-row"><label class="pay-opt"><input type="radio" name="' + appId + 'Pay" value="Cash on Delivery" checked /> Cash on Delivery</label>' +
+          '<label class="pay-opt"><input type="radio" name="' + appId + 'Pay" value="Card" /> Debit / Credit Card</label></div></div>'
+        : '<div class="field full"><label for="' + appId + 'Detail">' + app.leadField + '</label><textarea id="' + appId + 'Detail" required placeholder="Apni requirement likhein…"></textarea></div>');
+    box.innerHTML = '<div class="checkout-grid"><div class="panel"><h3>' + app.actionTitle + '</h3>' + linesHtml +
+      (total ? '<div class="sum-row"><span>Subtotal</span><span>' + rs(total) + '</span></div>' +
+               '<div class="sum-row"><span>Delivery</span><span>' + (total >= 5000 ? "FREE" : rs(250)) + '</span></div>' +
+               '<div class="sum-row total"><span>Total</span><span>' + rs(total + (total >= 5000 ? 0 : 250)) + '</span></div>' : '') +
+      '</div><form class="panel" id="' + appId + 'Form"><h3>Your details</h3><div class="form-grid">' +
+      '<div class="field"><label for="' + appId + 'Name">Full name</label><input id="' + appId + 'Name" required placeholder="Your name" /></div>' +
+      '<div class="field"><label for="' + appId + 'Phone">Phone / WhatsApp</label><input id="' + appId + 'Phone" required placeholder="03XX-XXXXXXX" /></div>' +
+      extra + '</div>' +
+      '<button class="big-btn" style="background:#14142b" type="submit">' + app.submitLabel + '</button>' +
+      '<p style="color:#6b6b85;font-weight:600;font-size:.88rem;margin:12px 0 0">Login required — demo account ready hai. Submit karte hi request Express API (' + app.postPath + ') se admin dashboard mein jayegi.</p></form></div>';
+    $(appId + "Form").addEventListener("submit", function(e){
+      e.preventDefault();
+      if (!cartLines(app).length){ toast("Pehle catalogue se kam az kam ek item add karein."); return; }
+      var form = this;
+      requireAuth(function(){
+        var rec = { id: appId.slice(0,2).toUpperCase() + "-" + Math.floor(1000 + Math.random()*9000),
+          customer: $(appId + "Name").value.trim(), phone: $(appId + "Phone").value.trim(),
+          items: cartLines(app).map(function(l){ return { name: l.item.name, qty: l.qty, price: l.item.price || 0 }; }),
+          total: total ? total + (total >= 5000 ? 0 : 250) : 0,
+          status: app.statuses[0], time: nowTime(),
+          detail: app.kind === "booking" ? ($(appId + "Date").value + " · " + $(appId + "Slot").value)
+                : app.kind === "cart" ? $(appId + "Addr").value.trim()
+                : $(appId + "Detail").value.trim(),
+          payment: app.kind === "cart" ? form.querySelector("input[name=" + appId + "Pay]:checked").value : "" };
+        var btn = form.querySelector("button[type=submit]");
+        busy(btn, api("POST", app.postPath, rec, function(){
+          app.records.unshift(rec);
+          if (app.kind === "cart") app.items.forEach(function(it){ if (app.cart[it.id]) it.stock = Math.max(0, it.stock - app.cart[it.id]); });
+          app.cart = {};
+          return { success: true, id: rec.id, status: rec.status, message: "Saved in database via Express API" };
+        }, 201), "Sending to server…").then(function(){
+          renderReal(appId);
+          toast("Shukriya! " + rec.id + " confirm ho gaya — Admin dashboard mein bhi pohanch gaya hai.");
+          showView($("demo-" + appId), "mine");
+        });
+      });
+    });
+  }
+  function renderRealMine(appId){
+    var app = REAL[appId];
+    $(appId + "MineTitle").textContent = app.mineTitle;
+    $(appId + "Mine").innerHTML = app.records.length ? app.records.map(function(r){
+      return '<div class="order-card"><div class="order-head"><b>' + r.id + '</b>' +
+        '<span class="badge badge-amber">' + esc(r.status) + '</span>' +
+        (r.payment ? '<span class="badge badge-grey">' + esc(r.payment) + '</span>' : '') +
+        '<span class="sp"></span><span class="msg-meta">' + r.time + ' · ' + esc(r.customer) + '</span></div>' +
+        '<p class="order-items">' + r.items.map(function(i){ return i.qty + " × " + esc(i.name); }).join(", ") +
+        '<br />' + esc(r.detail) + ' · ' + esc(r.phone) + '</p>' + stepsHtml(app.statuses, r.status) +
+        (r.total ? '<div class="sum-row total"><span>Total</span><span>' + rs(r.total) + '</span></div>' : '') + '</div>';
+    }).join("") : '<div class="empty-state"><b>Abhi kuch nahi hai</b>Catalogue se select kar ke submit karein — yahan live status dikhega.</div>';
+  }
+  function renderRealAdmin(appId){
+    var app = REAL[appId];
+    var revenue = app.records.reduce(function(a,r){ return a + (r.total || 0); }, 0);
+    var rows = app.records.length ? app.records.map(function(r){
+      return '<div class="admin-row"><div><b>' + r.id + ' · ' + esc(r.customer) + '</b><span>' +
+        r.items.map(function(i){ return i.qty + "× " + esc(i.name); }).join(", ") + ' · ' + esc(r.phone) + '</span></div>' +
+        '<div><b>' + (r.total ? rs(r.total) : "Quote") + '</b><span>' + r.time + '</span></div>' +
+        '<select data-status="' + r.id + '" aria-label="Status for ' + r.id + '">' +
+        app.statuses.map(function(st){ return '<option' + (st === r.status ? " selected" : "") + '>' + st + '</option>'; }).join("") +
+        '</select></div>';
+    }).join("") : '<div class="empty-state"><b>Admin inbox khaali hai</b>Customer side se order / quote / booking submit karein, yahan foran aa jayega.</div>';
+    $(appId + "Admin").innerHTML =
+      '<div class="app-sec"><div class="app-sec-head"><div><h3>Owner Admin Dashboard</h3>' +
+      '<p>Backend: Node.js + Express · ' + app.apiBase + ' · JWT login · demo database</p></div></div>' +
+      '<div class="stat-strip"><div class="stat-box"><b>' + app.items.length + '</b><span>Catalogue items</span></div>' +
+      '<div class="stat-box"><b>' + app.records.length + '</b><span>Total requests</span></div>' +
+      '<div class="stat-box"><b>' + (revenue ? rs(revenue) : "—") + '</b><span>Revenue / value</span></div>' +
+      '<div class="stat-box"><b>' + app.records.filter(function(r){ return r.status === app.statuses[0]; }).length + '</b><span>New / pending</span></div></div>' +
+      '<div class="admin-table" style="margin-top:18px">' + rows + '</div>' +
+      '<div class="app-sec"><div class="app-sec-head"><div><h3>Add new item to catalogue</h3></div></div>' +
+      '<form class="panel" id="' + appId + 'AddForm"><div class="form-grid">' +
+      '<div class="field"><label for="' + appId + 'NewName">Name</label><input id="' + appId + 'NewName" required placeholder="New item name" /></div>' +
+      '<div class="field"><label for="' + appId + 'NewPrice">Price (Rs, 0 = quote)</label><input id="' + appId + 'NewPrice" type="number" min="0" value="0" required /></div>' +
+      '<div class="field full"><label for="' + appId + 'NewDesc">Description</label><input id="' + appId + 'NewDesc" placeholder="Short description" /></div></div>' +
+      '<button class="big-btn" style="background:#16a34a" type="submit">Publish via API</button></form></div></div>';
+    $(appId + "Admin").querySelectorAll("[data-status]").forEach(function(sel){
+      sel.addEventListener("change", function(){
+        var rec = app.records.filter(function(r){ return r.id === sel.getAttribute("data-status"); })[0];
+        api("PATCH", app.postPath + "/" + rec.id, { status: sel.value }, function(){
+          rec.status = sel.value; return { success: true, id: rec.id, status: rec.status };
+        }).then(function(){ renderReal(appId); toast(rec.id + " status update: " + rec.status); });
+      });
+    });
+    $(appId + "AddForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var it = { id: appId + Date.now(), name: $(appId + "NewName").value.trim(), cat: app.cats[1][0],
+        price: Number($(appId + "NewPrice").value) || 0, color: "#7c3aed", rating: 5.0, stock: 10,
+        desc: $(appId + "NewDesc").value.trim() || "Newly added via admin dashboard." };
+      var btn = this.querySelector("button[type=submit]");
+      busy(btn, api("POST", app.apiBase, it, function(){ app.items.unshift(it); return { success: true, item: it.name }; }, 201),
+        "Publishing…").then(function(){ renderReal(appId); toast("“" + it.name + "” catalogue mein publish ho gaya!"); });
+    });
+  }
+  Object.keys(REAL).forEach(function(appId){
+    var app = REAL[appId], demoEl = $("demo-" + appId);
+    $(appId + "Filters").innerHTML = app.cats.map(function(c, i){
+      return '<button class="pill' + (i === 0 ? " on" : "") + '" type="button" data-cat="' + c[0] + '">' + c[1] + '</button>';
+    }).join("");
+    $(appId + "Filters").addEventListener("click", function(e){
+      var b = e.target.closest(".pill"); if (!b) return;
+      this.querySelectorAll(".pill").forEach(function(x){ x.classList.remove("on"); });
+      b.classList.add("on"); renderReal(appId);
+    });
+    $(appId + "Search").addEventListener("input", function(){ renderReal(appId); });
+    demoEl.addEventListener("click", function(e){
+      var add = e.target.closest("[data-add]"), inc = e.target.closest("[data-inc]"),
+          dec = e.target.closest("[data-dec]"), rem = e.target.closest("[data-rem]"),
+          wish = e.target.closest("[data-wish]"), cmp = e.target.closest("[data-compare]");
+      if (add){
+        var id = add.getAttribute("data-add");
+        app.cart[id] = (app.cart[id] || 0) + 1;
+        var it = app.items.filter(function(x){ return x.id === id; })[0];
+        api("POST", app.postPath.replace(/s$/, "") + "/items", { item: it.name, qty: app.cart[id] },
+          function(){ return { success: true, cartCount: Object.keys(app.cart).length }; });
+        renderReal(appId);
+        toast("“" + it.name + "” add ho gaya — upar " + (app.kind === "cart" ? "Cart" : app.actionTitle) + " se complete karein.");
+      }
+      if (inc){ var i2 = inc.getAttribute("data-inc"); app.cart[i2]++; renderReal(appId); }
+      if (dec){ var i3 = dec.getAttribute("data-dec"); app.cart[i3] = Math.max(0, app.cart[i3] - 1); if (!app.cart[i3]) delete app.cart[i3]; renderReal(appId); }
+      if (rem){ delete app.cart[rem.getAttribute("data-rem")]; renderReal(appId); }
+      if (wish){ var w = wish.getAttribute("data-wish"); app.wish[w] = !app.wish[w]; renderReal(appId);
+        toast(app.wish[w] ? "Wishlist mein add ho gaya ♥" : "Wishlist se hata diya."); }
+      if (cmp){ var c2 = cmp.getAttribute("data-compare"); app.compare[c2] = !app.compare[c2]; renderReal(appId);
+        var names = Object.keys(app.compare).filter(function(k){ return app.compare[k]; })
+          .map(function(k){ return app.items.filter(function(x){ return x.id === k; })[0].name; });
+        toast(names.length > 1 ? "Compare: " + names.join("  vs  ") : "Compare ke liye ek aur product select karein."); }
+    });
+    renderReal(appId);
+  });
+  /* Skill bars animate on scroll */
+  var sb = $("skillBars");
+  if (sb && "IntersectionObserver" in window){
+    new IntersectionObserver(function(en, io){ if (en[0].isIntersecting){ sb.classList.add("in"); io.disconnect(); } },
+      { threshold: 0.25 }).observe(sb);
+  } else if (sb) sb.classList.add("in");
+
   /* ================= INIT ================= */
   renderAuthSlots();
   renderRestaurant();
@@ -3616,6 +4179,7 @@
       tio.observe(timeline);
     }
   }
+
 
   /* Click/tap par chhota card thoda upar uth kar phir still ho jata hai.
      About ka poora hissa is mein shamil nahi — sirf timeline ke cards. */
